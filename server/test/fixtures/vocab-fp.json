@@ -1,0 +1,183 @@
+{
+ "_doc": "False-positive set for the text corrector, against test/fixtures/vocab.json. A case without expect must come out unchanged; with expect, it must become that.",
+ "cases": [
+  {
+   "text": "We took a cube of ice from the freezer before the meeting."
+  },
+  {
+   "text": "I solved a Rubik cube once, it took me a week."
+  },
+  {
+   "text": "The cube in the lobby is new art."
+  },
+  {
+   "text": "My parents watched a film about the last century."
+  },
+  {
+   "text": "Back in the last century people used fax machines."
+  },
+  {
+   "text": "This is the best idea of the century."
+  },
+  {
+   "text": "Our first test flight was a lot of fun, the pilot was great."
+  },
+  {
+   "text": "My cousin took a test flight in a glider last summer."
+  },
+  {
+   "text": "We went to the zoo stand to buy tickets for the kids."
+  },
+  {
+   "text": "The field book from my geology class is still on my shelf."
+  },
+  {
+   "text": "I keep a field book for birds when I hike."
+  },
+  {
+   "text": "Gordon Ramsay would love this restaurant."
+  },
+  {
+   "text": "We watched Gordon cook on TV last night."
+  },
+  {
+   "text": "Jordon is a town I visited once."
+  },
+  {
+   "text": "We got stuck in the mire on the hike."
+  },
+  {
+   "text": "The mire near the lake is a protected area."
+  },
+  {
+   "text": "Can you move the meeting to Thursday?"
+  },
+  {
+   "text": "Let's move on to the next item."
+  },
+  {
+   "text": "The atlas in the library is huge."
+  },
+  {
+   "text": "I bought an atlas for my nephew."
+  },
+  {
+   "text": "Sam will drive the car to the airport."
+  },
+  {
+   "text": "Graph theory was my favorite class."
+  },
+  {
+   "text": "The graph shows a spike on Tuesday."
+  },
+  {
+   "text": "We need a new graph for the board deck."
+  },
+  {
+   "text": "The QL suffix means nothing to me."
+  },
+  {
+   "text": "Ingrid Bergman was in that old film."
+  },
+  {
+   "text": "I met Myah at the beach last summer."
+  },
+  {
+   "text": "Deago is a word I just made up for the game."
+  },
+  {
+   "text": "Is the payout weekly or monthly?"
+  },
+  {
+   "text": "The flight was delayed by two hours."
+  },
+  {
+   "text": "Testing a flight simulator is fun."
+  },
+  {
+   "text": "The kids built a cube out of paper."
+  },
+  {
+   "text": "Ice cube trays are in the second drawer."
+  },
+  {
+   "text": "That cube shaped speaker sounds great."
+  },
+  {
+   "text": "The century plant blooms once."
+  },
+  {
+   "text": "A zoo stand sells cotton candy."
+  },
+  {
+   "text": "Please book a field trip for the team."
+  },
+  {
+   "text": "Maya Angelou wrote that poem."
+  },
+  {
+   "text": "Annalise is a pretty name."
+  },
+  {
+   "text": "The weather in Jordan is warm this time of year."
+  },
+  {
+   "text": "We stood in the mire for an hour."
+  },
+  {
+   "text": "Diego Rivera painted that mural."
+  },
+  {
+   "text": "Jordon, what would you use for state management?",
+   "expect": "Jordan, what would you use for state management?"
+  },
+  {
+   "text": "Hey Jordyn, can you check the build?",
+   "expect": "Hey Jordan, can you check the build?"
+  },
+  {
+   "text": "Push it tonight, Jordon.",
+   "expect": "Push it tonight, Jordan."
+  },
+  {
+   "text": "The API exposes graph QL now.",
+   "expect": "The API exposes GraphQL now."
+  },
+  {
+   "text": "Ship the build to test flight today.",
+   "expect": "Ship the build to TestFlight today."
+  },
+  {
+   "text": "Is the cube cluster healthy after the deploy?",
+   "expect": "Is the kube cluster healthy after the deploy?"
+  },
+  {
+   "text": "Myah, can you share the roadmap?",
+   "expect": "Maya, can you share the roadmap?"
+  },
+  {
+   "text": "Thanks, Myah.",
+   "expect": "Thanks, Maya."
+  },
+  {
+   "text": "We moved the store to zoo stand last sprint.",
+   "expect": "We moved the store to Zustand last sprint."
+  },
+  {
+   "text": "The field book app crashes on the release build.",
+   "expect": "The Fieldbook app crashes on the release build."
+  },
+  {
+   "text": "Annalise, can you review the PR?",
+   "expect": "Anneliese, can you review the PR?"
+  },
+  {
+   "text": "Ingred, what do you think about the schema?",
+   "expect": "Ingrid, what do you think about the schema?"
+  },
+  {
+   "text": "Deago, can you look at the sync API?",
+   "expect": "Diego, can you look at the sync API?"
+  }
+ ]
+}

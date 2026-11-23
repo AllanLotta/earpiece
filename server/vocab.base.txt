@@ -1,0 +1,48 @@
+# Common technical terms for the speech recognizer and the text corrector,
+# one per line (# starts a comment). The server adds them to your own
+# vocabulary (~/.earpiece/vocab.json) without writing them there; terms that
+# are not common English words also go into the recognizer list (vocab.txt).
+# Edit freely: changes apply at the next meeting.
+
+# Technical
+API
+SDK
+CI/CD
+OAuth
+JWT
+JSON
+GraphQL
+REST
+gRPC
+WebSocket
+TypeScript
+JavaScript
+Node.js
+React
+React Native
+Next.js
+SwiftUI
+UIKit
+Kotlin
+Jetpack Compose
+Xcode
+TestFlight
+App Store Connect
+Kubernetes
+Docker
+Terraform
+PostgreSQL
+SQLite
+Redis
+Kafka
+microservices
+monorepo
+feature flag
+OTA update
+runtime version
+crash rate
+p95 latency
+SLA
+SLO
+MVP
+QA

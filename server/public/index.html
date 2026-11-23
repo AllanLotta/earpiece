@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Earpiece</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header id="top">
+  <div class="row">
+    <div class="meet">
+      <span id="title" class="title">No meeting</span>
+      <span id="recovered" class="badge" hidden>resumed</span>
+      <span id="timer" class="timer" hidden>00:00</span>
+    </div>
+    <input id="titleInput" class="title-input" placeholder="Meeting title (optional)" maxlength="80" aria-label="Meeting title">
+    <button id="startStop" class="btn primary" type="button">Start</button>
+  </div>
+  <div class="row status">
+    <span id="capPill" class="pill" title="Audio capture"><b class="dot"></b><span>capture</span></span>
+    <span class="meter" title="Your microphone"><span>Me</span><i><b id="lvMe"></b></i></span>
+    <span class="meter" title="The other side (system audio)"><span>Them</span><i><b id="lvThem"></b></i></span>
+    <span id="llmPill" class="pill"><b class="dot"></b><span>AI</span></span>
+    <span id="usagePill" class="pill" hidden></span>
+    <span class="grow"></span>
+    <label class="sel" title="Automatic answers">
+      <span class="sr">Auto mode</span>
+      <select id="auto">
+        <option value="off">Auto: off</option>
+        <option value="questions">Auto: questions</option>
+        <option value="proactive">Auto: proactive</option>
+      </select>
+    </label>
+    <div id="locale" class="seg" role="group" aria-label="Call language">
+      <button type="button" data-l="en-US">EN</button><button type="button" data-l="pt-BR">PT</button>
+    </div>
+  </div>
+</header>
+
+<div id="warnings"></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<main id="layout">
+  <section id="main">
+    <div id="buttons" class="buttons" role="toolbar" aria-label="Actions"></div>
+    <form id="askForm" class="ask" autocomplete="off">
+      <textarea id="ask" rows="1" placeholder="Ask anything… (⌘Enter: deep)" title="Enter: fast answer · ⌘Enter: deep answer, reads your notes" aria-label="Ask the copilot"></textarea>
+    </form>
+    <div id="chips" class="chips" hidden></div>
+    <div id="cards" class="cards" aria-live="polite"></div>
+    <div id="empty" class="empty">
+      <div class="orb" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></i></div>
+      <p><b>When someone asks you something, the answer shows up here.</b></p>
+      <p>Or press <kbd>1</kbd>…<kbd>8</kbd>. Select part of the transcript first to focus on it. <kbd>/</kbd> opens the text box, <kbd>Esc</kbd> dismisses the top card.</p>
+      <p id="lastSaved" class="muted"></p>
+    </div>
+  </section>
+  <aside id="side">
+    <details id="trWrap">
+      <summary>Transcript <span id="trCount" class="muted"></span></summary>
+      <form id="fixForm" class="fix" autocomplete="off" hidden>
+        <span class="muted">Fix</span> <b id="fixFrom"></b> <span class="muted">as</span>
+        <input id="fixTo" placeholder="right spelling" maxlength="80" aria-label="Right spelling of the selected word">
+        <button class="btn" type="submit">Save</button>
+      </form>
+      <div id="transcript" class="transcript"></div>
+    </details>
+  </aside>
+</main>
+<div id="picker" class="picker" role="dialog" aria-label="Who is this voice?" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>

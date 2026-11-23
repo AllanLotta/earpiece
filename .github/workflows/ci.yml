@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    name: Server tests (Node 22)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # No PATH fix needed: the workers' PATH starts with this Node's own folder.
+      - name: Unit tests
+        run: npm test
+      - name: Syntax of the CLI and scripts
+        run: |
+          node --check bin/earpiece
+          bash -n install.sh uninstall.sh app/build.sh test/*.sh
+
+  integration:
+    name: CLI end to end and security probes (fake Claude)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: End to end through the CLI
+        run: test/e2e.sh
+      - name: Security probes
+        run: test/security.sh
+
+  app:
+    name: Swift build (macOS 26 SDK)
+    # The package targets macOS 26 and uses the macOS 26 SDK speech APIs
+    # (SpeechAnalyzer), so it needs a runner with Xcode 26.
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+          xcrun --sdk macosx --show-sdk-version
+      - uses: actions/cache@v4
+        with:
+          path: app/.build
+          key: swiftpm-${{ runner.os }}-${{ hashFiles('app/Package.resolved') }}
+      # build.sh runs the release build, assembles Earpiece.app and signs it
+      # ad hoc (codesign --verify --strict), the same path as install.sh.
+      - name: Build, bundle and sign
+        run: app/build.sh

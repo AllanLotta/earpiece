@@ -1,0 +1,522 @@
+#!/usr/bin/env node
+// earpiece: command-line launcher for Earpiece (local server + Earpiece.app).
+// Node 22, no dependencies. `earpiece help` lists the commands.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import readline from 'node:readline/promises';
+import { spawn, spawnSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+// bin/earpiece is usually a symlink in a PATH dir: resolve it to find the checkout.
+const ROOT = path.resolve(path.dirname(fs.realpathSync(fileURLToPath(import.meta.url))), '..');
+const SERVER_DIR = path.join(ROOT, 'server');
+const SERVER = path.join(SERVER_DIR, 'index.js');
+const APP = path.join(ROOT, 'app', 'build', 'Earpiece.app');
+const APP_BIN = path.join(APP, 'Contents', 'MacOS', 'Earpiece');
+const VERSION = (() => { try { return fs.readFileSync(path.join(ROOT, 'VERSION'), 'utf8').trim(); } catch { return 'dev'; } })();
+const MEETING_TYPES = ['standup', 'planning', '1:1', 'review', 'interview', 'other'];
+const CLAUDE_FALLBACKS = ['/opt/homebrew/bin/claude', '/usr/local/bin/claude', '~/.local/bin/claude', '~/.claude/local/claude'];
+
+const expandHome = (p) => (typeof p !== 'string' ? p : p === '~' ? os.homedir() : p.startsWith('~/') ? path.join(os.homedir(), p.slice(2)) : p);
+const USER_CONFIG = path.resolve(expandHome(process.env.EARPIECE_CONFIG || '~/.earpiece/config.json'));
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const say = (s = '') => console.log(s);
+const usage = (msg) => Object.assign(new Error(msg), { usage: true, code: 2 });
+// An error that ends the command with this exit code (main prints the message).
+const fail = (msg, code = 1) => Object.assign(new Error(msg), { code });
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// ---------- config ----------
+
+let cfg, STATE, BASE, LOG, PID, INGEST_PORT;
+// The server's own locale rule (server/lib/util.js), so the CLI refuses exactly what the server would.
+const { normalizeLocale } = await import(pathToFileURL(path.join(SERVER_DIR, 'lib', 'util.js')).href);
+
+function readJson(file) {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); }
+  catch (e) { throw new Error(`${file}: ${e.code === 'ENOENT' ? 'file not found' : e.message}`); }
+}
+
+function deepMerge(a, b) {
+  for (const [k, v] of Object.entries(b || {})) {
+    if (v && typeof v === 'object' && !Array.isArray(v) && a[k] && typeof a[k] === 'object' && !Array.isArray(a[k])) deepMerge(a[k], v);
+    else a[k] = v;
+  }
+  return a;
+}
+
+// Minimal reader used only when the server's loadConfig() fails: defaults,
+// the user's overrides, then the env vars the CLI itself needs.
+function fallbackConfig() {
+  const c = readJson(path.join(SERVER_DIR, 'config.json'));
+  if (fs.existsSync(USER_CONFIG)) deepMerge(c, readJson(USER_CONFIG));
+  const e = process.env;
+  if (e.EARPIECE_STATE_DIR) c.stateDir = e.EARPIECE_STATE_DIR;
+  if (e.EARPIECE_OUTPUT_DIR) c.outputDir = e.EARPIECE_OUTPUT_DIR;
+  if (e.EARPIECE_REPLAY_OUTPUT_DIR) c.replayOutputDir = e.EARPIECE_REPLAY_OUTPUT_DIR;
+  if (e.EARPIECE_HTTP_PORT) c.httpPort = Number(e.EARPIECE_HTTP_PORT);
+  if (e.EARPIECE_INGEST_PORT) c.ingestPort = Number(e.EARPIECE_INGEST_PORT);
+  c.llm ||= {};
+  if (e.EARPIECE_CLAUDE_BIN) c.llm.claudeBin = e.EARPIECE_CLAUDE_BIN;
+  for (const k of ['stateDir', 'outputDir', 'replayOutputDir']) c[k] = path.resolve(expandHome(c[k] || '~/.earpiece'));
+  return c;
+}
+
+// seedVocab: on first run the server copies the example vocabulary into the
+// state dir; only setup does it from the CLI (so the path it prints exists).
+async function loadSettings({ seedVocab = false, quiet = false } = {}) {
+  let c;
+  try {
+    const { loadConfig } = await import(pathToFileURL(path.join(SERVER_DIR, 'lib', 'config.js')).href);
+    c = loadConfig({ seedVocab });
+  } catch (e) {
+    c = fallbackConfig(); // throws, naming the file, when a config file does not parse
+    if (!quiet) console.error(`warning: the server could not load its config (${e.message}); \`earpiece start\` will likely fail too. See \`earpiece logs\`.`);
+  }
+  cfg = c;
+  STATE = c.stateDir;
+  BASE = `http://127.0.0.1:${c.httpPort}`;
+  INGEST_PORT = c.ingestPort;
+  LOG = path.join(STATE, 'server.log');
+  PID = path.join(STATE, 'server.pid');
+}
+
+// ---------- arguments ----------
+
+// `--key value`, `--key=value`, boolean `--flag`, short `-f` / `-n 50`.
+// Unknown options are errors, so a typo never silently does nothing.
+function parseArgs(args, spec) {
+  const out = {};
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (!a.startsWith('-') || a === '-') throw usage(`unexpected argument: ${a}`);
+    let k = a.replace(/^--?/, ''); let v;
+    const eq = k.indexOf('=');
+    if (eq >= 0) { v = k.slice(eq + 1); k = k.slice(0, eq); }
+    const type = spec[k];
+    if (!type) throw usage(`unknown option: --${k}`);
+    if (type === 'bool') {
+      if (v !== undefined) throw usage(`--${k} takes no value`);
+      out[k] = true;
+      continue;
+    }
+    if (v === undefined) {
+      v = args[++i];
+      if (v === undefined || v.startsWith('--')) throw usage(`--${k} needs a value`);
+    }
+    out[k] = v;
+  }
+  return out;
+}
+
+// ---------- server and app ----------
+
+async function api(p, body, timeoutMs = 5000) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), timeoutMs);
+  try {
+    const init = body === undefined
+      ? { signal: ctl.signal }
+      : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal };
+    const r = await fetch(BASE + p, init);
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error(j.error || `HTTP ${r.status}`), { status: r.status });
+    return j;
+  } finally { clearTimeout(t); }
+}
+
+// The server's snapshot, or null when nothing (or something that is not Earpiece) answers.
+async function state() { try { const s = await api('/api/state', undefined, 1500); return s.app === 'earpiece' ? s : null; } catch { return null; } }
+const pidAlive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
+const kill = (pid, sig) => { try { process.kill(pid, sig); } catch {} };
+// A pid file left by a crash can point at a pid macOS has reused for some
+// other process: only trust it if that process is this server.
+const isServer = (pid) => (spawnSync('/bin/ps', ['-o', 'command=', '-p', String(pid)], { encoding: 'utf8' }).stdout || '').includes(SERVER);
+const readPid = () => { try { const p = Number(fs.readFileSync(PID, 'utf8').trim()) || null; return p && pidAlive(p) && isServer(p) ? p : null; } catch { return null; } };
+const APP_RE = escapeRe(APP_BIN);
+const appRunning = () => spawnSync('/usr/bin/pgrep', ['-f', APP_RE]).status === 0;
+const openUrl = (url) => spawnSync('/usr/bin/open', [url]);
+
+async function ensureServer() {
+  const s = await state();
+  if (s) return s;
+  // The log holds transcript snippets: keep the folder private.
+  fs.mkdirSync(STATE, { recursive: true, mode: 0o700 });
+  try { if (fs.statSync(LOG).size > 5 * 1024 * 1024) fs.renameSync(LOG, `${LOG}.1`); } catch {}
+  const fd = fs.openSync(LOG, 'a', 0o600);
+  const child = spawn(process.execPath, [SERVER], { detached: true, stdio: ['ignore', fd, fd], env: process.env, cwd: SERVER_DIR });
+  fs.closeSync(fd);
+  let exited = null;
+  child.on('exit', (code) => { exited = code; });
+  child.unref();
+  for (let i = 0; i < 50; i++) {
+    await sleep(200);
+    const st = await state();
+    if (st) { say(`Server up (pid ${child.pid}) · panel ${BASE}`); return st; }
+    if (exited !== null) break;
+  }
+  let tail = '';
+  try { tail = fs.readFileSync(LOG, 'utf8').split('\n').slice(-12).join('\n'); } catch {}
+  // Exit code 3 = a port is already in use (the server's own code).
+  throw fail(`The server did not start.\n${tail}`, exited === 3 ? 3 : 1);
+}
+
+// The AI workers answer their first request 1 to 3 s after the meeting opens.
+// Say it here if Claude Code turns out to be logged out (the panel says it too).
+// With no title the meeting only opens when the app's first message arrives,
+// so keep polling for a while instead of giving up on a closed meeting.
+async function warnIfLoggedOut() {
+  for (let i = 0; i < 20; i++) {
+    const s = await state();
+    if (!s) return;
+    if (s.llm?.auth) { say(`\nWARNING: ${s.llm.auth.text}\n${s.llm.auth.fix}`); return; }
+    if (s.meeting.open && (s.llm?.fast === 'warm' || s.llm?.fast === 'busy')) return;
+    await sleep(500);
+  }
+}
+
+// ---------- commands ----------
+
+async function cmdStart(o) {
+  const type = o.type?.toLowerCase();
+  if (type && !MEETING_TYPES.includes(type)) throw usage(`--type must be one of: ${MEETING_TYPES.join(', ')}`);
+  // The call's language: --locale, else the config's `locale`. Checked before anything starts.
+  const locale = normalizeLocale(o.locale ?? cfg.locale ?? 'en-US');
+  if (!locale) {
+    if (o.locale !== undefined) throw usage(`--locale looks wrong: "${o.locale}" (a language-region tag such as en-US, pt-BR, es-MX)`);
+    throw fail(`The config's locale looks wrong: "${cfg.locale}" (a language-region tag such as en-US, pt-BR, es-MX). Fix it in ${USER_CONFIG}.`, 2);
+  }
+  if (!fs.existsSync(USER_CONFIG)) say('Tip: run `earpiece setup` once so the AI knows your name and role.');
+  const s = await ensureServer();
+  // An explicit --locale always applies; otherwise a server left on another
+  // language by an earlier call goes back to the config's, unless a meeting is open.
+  if (o.locale !== undefined || (!s.meeting.open && s.locale !== locale)) await api('/api/locale', { locale }).catch((e) => say(`Locale: ${e.message}`));
+  if (s.meeting.open) say(`A meeting is already open: ${s.meeting.title}${o.record && !s.meeting.recordAudio ? ' (not recorded: --record applies to a new meeting)' : ''}`);
+  // Without these, the app's first message opens an untitled meeting.
+  else if (o.title || type || o.with || o.record || o['no-app']) {
+    const r = await api('/api/meeting/start', { title: o.title || undefined, type: type || undefined, participants: o.with || undefined, record: o.record || undefined });
+    const m = r.meeting;
+    say(`${r.resumed ? 'Meeting resumed' : 'Meeting started'}: ${m.title}${m.participants?.length ? ` (with ${m.participants.join(', ')})` : ''}`);
+    if (o.record && m.recordAudio) say(`The call's audio will be recorded to ${cfg.record?.dir || '~/.earpiece/audio'} (kept until you delete it).`);
+  }
+  const browser = () => {
+    if (o['no-open']) say(`Panel: ${BASE}`);
+    else { say(`Opening the panel in your browser: ${BASE}`); openUrl(BASE); }
+  };
+  if (o['no-app']) { browser(); await warnIfLoggedOut(); return; }
+  if (!fs.existsSync(APP_BIN)) {
+    say('\nThe capture app is not built yet (app/build/Earpiece.app). Build it with ./install.sh or app/build.sh.');
+    say('The server keeps running.');
+    browser();
+    await warnIfLoggedOut();
+    return;
+  }
+  if (appRunning()) {
+    say(`Earpiece.app is already running.${o['share-panel'] ? ' --share-panel applies the next time it starts (earpiece stop first).' : ''}`);
+    await warnIfLoggedOut();
+    return;
+  }
+  const args = ['-n', APP, '--args', '--connect', `127.0.0.1:${INGEST_PORT}`, '--panel-url', BASE];
+  args.push('--locale', locale);
+  // The panel is hidden from screen sharing and screenshots by default; this shows it.
+  if (o['share-panel']) args.push('--share-panel');
+  // Names and terms for the recognizer: the file the server writes from the
+  // vocabulary (vocab.file, resolved by the server's config loader).
+  const vocab = cfg.vocab?.file || path.join(STATE, 'vocab.txt');
+  if (fs.existsSync(vocab)) args.push('--vocab', vocab);
+  // Through `open`, so macOS asks for the permissions for the app, not for the terminal.
+  const r = spawnSync('/usr/bin/open', args, { encoding: 'utf8' });
+  if (r.status !== 0) throw fail(`Could not open the app: ${r.stderr}`);
+  say('Earpiece.app is open. The panel floats over your call.');
+  await warnIfLoggedOut();
+}
+
+async function cmdStop() {
+  const s = await state();
+  if (s && s.meeting.open) {
+    say('Closing the meeting and writing the final recap…');
+    try { const r = await api('/api/meeting/stop', {}, 150000); say(`Saved: ${r.mdPath}`); }
+    catch (e) { say(`Warning while closing the meeting: ${e.message}`); }
+  }
+  if (appRunning()) {
+    // The meeting stop already told the app to quit; give it a moment to do so cleanly.
+    await sleep(800);
+    spawnSync('/usr/bin/pkill', ['-TERM', '-f', APP_RE]);
+    for (let i = 0; i < 15 && appRunning(); i++) await sleep(200);
+    if (appRunning()) spawnSync('/usr/bin/pkill', ['-KILL', '-f', APP_RE]);
+    say('Earpiece.app closed.');
+  }
+  const pid = readPid();
+  if (s) await api('/api/shutdown', {}).catch(() => {});
+  else if (pid) kill(pid, 'SIGTERM');
+  if (pid) {
+    for (let i = 0; i < 150 && pidAlive(pid); i++) await sleep(200);
+    if (pidAlive(pid)) { kill(pid, 'SIGKILL'); say('The server did not respond: killed.'); }
+  }
+  try { if (!readPid()) fs.unlinkSync(PID); } catch {}
+  say(s || pid ? 'Server stopped.' : 'Nothing was running.');
+}
+
+async function cmdStatus() {
+  const s = await state();
+  const pid = readPid();
+  if (!s) say(`Server: stopped${pid ? ` (pid ${pid} is alive but does not answer on ${BASE})` : ''}`);
+  else {
+    const m = s.meeting;
+    say(`Server: running (pid ${pid ?? '?'}) · ${BASE}`);
+    say(`Meeting: ${m.open ? `"${m.title}" for ${Math.round(m.elapsedSec / 60)} min · ${m.turns} turns · ${m.mdPath}` : 'none open'}`);
+    if (!m.open && m.last) say(`Last: ${m.last.mdPath}`);
+    const c = s.capture || {};
+    const warnings = Object.keys(c.warnings || {});
+    say(`Capture: ${c.connected ? `connected (${c.source}${c.mode ? `, ${c.mode}` : ''})` : 'disconnected'}${warnings.length ? ` · warnings: ${warnings.join(', ')}` : ''}`);
+    const L = s.llm || {};
+    if (L.auth) say(`AI: NOT LOGGED IN. ${L.auth.fix}`);
+    const workers = (L.workers || []).map((w) => `${w.name}=${w.state}/${Math.round(w.ctx / 1000)}k`).join(' ');
+    say(`AI: fast ${L.fast} · deep ${L.deep} · gate ${L.gate}${workers ? ` · ${workers}` : ''}`);
+    if (s.usage && s.usage.fiveHour != null) say(`Plan usage: 5h ${Math.round(s.usage.fiveHour * 100)}%${s.usage.sevenDay != null ? ` · week ${Math.round(s.usage.sevenDay * 100)}%` : ''}`);
+    say(`Auto: ${s.auto}${s.autoPaused ? ' (paused: high usage)' : ''} · locale ${s.locale}`);
+  }
+  say(`Capture app: ${!fs.existsSync(APP_BIN) ? 'not built (run ./install.sh)' : appRunning() ? 'running' : 'stopped'}`);
+  say(`Config: ${fs.existsSync(USER_CONFIG) ? USER_CONFIG : 'defaults only (run earpiece setup)'}`);
+  say(`Log: ${LOG}`);
+}
+
+function cmdLogs(o) {
+  if (!fs.existsSync(LOG)) { say('No log yet.'); return 0; }
+  const n = o.n ?? o.lines ?? '80';
+  if (!/^\d+$/.test(n)) throw usage('-n needs a number of lines');
+  const args = o.f || o.follow ? ['-n', n, '-f', LOG] : ['-n', n, LOG];
+  spawn('/usr/bin/tail', args, { stdio: 'inherit' });
+  return null;
+}
+
+async function cmdDemo(o) {
+  const speed = Number(o.speed ?? '1');
+  if (!Number.isFinite(speed) || speed < 0) throw usage('--speed needs a number >= 0 (0 = as fast as possible)');
+  const s = await ensureServer();
+  if (s.meeting.open) throw fail(`A meeting is already open ("${s.meeting.title}"). Close it first: earpiece stop`);
+  // --fixture is a file relative to where you are (sent as an absolute path),
+  // or the name of one of the server's own fixtures.
+  let fixture = 'demo.jsonl';
+  if (o.fixture) {
+    const abs = path.resolve(expandHome(o.fixture));
+    fixture = fs.existsSync(abs) || o.fixture.includes('/') ? abs : o.fixture;
+  }
+  const r = await api('/api/replay', { path: fixture, speed });
+  say(`Demo: ${path.basename(r.file)}, ${r.durationSec} s at speed ${r.speed}.`);
+  say(`Its transcript goes to ${cfg.replayOutputDir}, not to your calls folder.`);
+  if (!o['no-open']) openUrl(BASE);
+  say(`Panel: ${BASE}`);
+}
+
+function cmdSelftest() {
+  if (!fs.existsSync(APP_BIN)) throw fail('The capture app is not built yet. Build it with ./install.sh or app/build.sh.');
+  say('Testing capture for 10 s: say something and play some audio on the Mac…');
+  say('The first run also downloads the speech models (about 300 MB), so it can take up to 90 s.');
+  fs.mkdirSync(STATE, { recursive: true, mode: 0o700 });
+  const out = path.join(STATE, 'selftest.txt');
+  try { fs.unlinkSync(out); } catch {}
+  // Through `open`, so the permissions are asked for the app, not the terminal.
+  spawnSync('/usr/bin/open', ['-W', '-n', '--stdout', out, '--stderr', out, APP, '--args', '--selftest', '--no-panel'], { stdio: 'inherit' });
+  const text = fs.existsSync(out) ? fs.readFileSync(out, 'utf8').trim() : '';
+  if (!text) throw fail('The selftest wrote nothing. Check that the app opened.');
+  say(text);
+  let v;
+  try { v = JSON.parse(text.split('\n').pop()); } catch { throw fail('\nNo verdict line at the end of the selftest output.'); }
+  if (v.them && v.them !== 'ok') say('\nOther side (system audio) not received: System Settings › Privacy & Security › Screen & System Audio Recording › enable Earpiece under "System Audio Recording Only".');
+  if (v.me === 'denied') say('\nMicrophone denied: System Settings › Privacy & Security › Microphone › Earpiece.');
+  return v.verdict === 'pass' ? 0 : 1;
+}
+
+// ---------- setup ----------
+
+// loadConfig() already resolves llm.claudeBin (null = search); the search
+// here only matters when the CLI fell back to its own config reader.
+function findClaude() {
+  const configured = cfg?.llm?.claudeBin;
+  if (configured) return path.resolve(expandHome(configured));
+  for (const dir of (process.env.PATH || '').split(':').filter(Boolean)) {
+    const p = path.join(dir, 'claude');
+    try { fs.accessSync(p, fs.constants.X_OK); return p; } catch {}
+  }
+  for (const p of CLAUDE_FALLBACKS.map(expandHome)) { try { fs.accessSync(p, fs.constants.X_OK); return p; } catch {} }
+  return null;
+}
+
+const run = (cmd, args) => spawnSync(cmd, args, { encoding: 'utf8', timeout: 15000, stdio: ['ignore', 'pipe', 'pipe'] });
+
+function checks() {
+  const list = [];
+  const add = (ok, text, fix, optional = false) => list.push({ ok, text, fix, optional });
+
+  const mac = process.platform === 'darwin' ? (run('/usr/bin/sw_vers', ['-productVersion']).stdout || '').trim() : '';
+  add(Number(mac.split('.')[0]) >= 26, mac ? `macOS ${mac}` : `not macOS (${process.platform})`, 'Earpiece needs macOS 26 or later (on-device speech APIs).');
+
+  const node = process.versions.node;
+  const [major, minor] = node.split('.').map(Number);
+  add(major > 22 || (major === 22 && minor >= 7), `Node ${node}`, 'Install Node 22.7 or later.');
+
+  const bin = findClaude();
+  let version = null;
+  if (bin && fs.existsSync(bin)) version = ((run(bin, ['--version']).stdout || '').match(/\d+\.\d+\.\d+\S*/) || [])[0] || null;
+  add(!!version, version ? `Claude Code ${version} (${bin})` : bin ? `Claude Code at ${bin} did not answer \`--version\`` : 'Claude Code not found',
+    'Install Claude Code, or set llm.claudeBin in your config.');
+
+  if (version) {
+    const r = run(bin, ['auth', 'status']);
+    let auth = null;
+    try { auth = JSON.parse(r.stdout); } catch {}
+    const plan = auth?.subscriptionType ? `, ${auth.subscriptionType} plan` : '';
+    add(!!auth?.loggedIn, auth?.loggedIn ? `Claude Code logged in (${auth.authMethod || 'unknown method'}${plan})` : 'Claude Code is not logged in', 'Run `claude auth login`, then `earpiece setup` again.');
+    if (auth?.loggedIn && auth.authMethod && auth.authMethod !== 'claude.ai') {
+      add(false, `Claude Code auth method is "${auth.authMethod}"`, 'Earpiece runs on a Claude subscription login and refuses API keys: log in with your plan.', true);
+    }
+  }
+
+  add(fs.existsSync(APP_BIN), fs.existsSync(APP_BIN) ? 'Earpiece.app built' : 'Earpiece.app not built', 'Run ./install.sh (or app/build.sh). `earpiece demo` works without it.', true);
+  return list;
+}
+
+async function ask(rl, question, current) {
+  const hint = current ? ` [${current}]` : '';
+  const a = (await rl.question(`${question}${hint}: `)).trim();
+  if (a === '-') return '';
+  return a || current || '';
+}
+
+const offValue = (v) => v == null || ['', '-', 'none', 'off', 'null'].includes(String(v).trim().toLowerCase());
+
+async function cmdSetup(o) {
+  say(`Earpiece ${VERSION} setup\n`);
+  let user = {};
+  if (fs.existsSync(USER_CONFIG)) {
+    try { user = JSON.parse(fs.readFileSync(USER_CONFIG, 'utf8')); }
+    catch (e) { throw fail(`${USER_CONFIG} is not valid JSON (${e.message}). Fix it or delete it, then run earpiece setup again.`); }
+  }
+  const p = user.profile || {};
+  let name = o.name ?? p.name ?? '';
+  let about = o.about ?? p.about ?? '';
+  let assist = o['assist-language'] ?? p.assistLanguage ?? '';
+  let notes = o.notes ?? user.notes?.root ?? '';
+
+  if (process.stdin.isTTY && process.stdout.isTTY && !o.yes) {
+    say('Press Enter to keep the value in brackets, type - to clear it.\n');
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+    try {
+      if (o.name === undefined) name = await ask(rl, 'Your name, as people say it on calls (e.g. Jordan Lee)', name);
+      if (o.about === undefined) about = await ask(rl, 'About you, for the AI (role, company, team, what to keep in mind)', about);
+      if (o['assist-language'] === undefined) assist = await ask(rl, 'Optional: a language for a short hint line under answers (e.g. Portuguese)', assist);
+      if (o.notes === undefined) notes = await ask(rl, 'Optional: a folder of your own Markdown notes the AI may read', notes);
+    } finally { rl.close(); }
+    say();
+  }
+
+  const notesRoot = offValue(notes) ? null : path.resolve(expandHome(String(notes).trim()));
+  if (notesRoot && !(fs.existsSync(notesRoot) && fs.statSync(notesRoot).isDirectory())) {
+    throw fail(`Notes folder not found: ${notesRoot}`, 2);
+  }
+
+  user.profile = { ...p, name: String(name).trim(), about: String(about).trim(), assistLanguage: offValue(assist) ? null : String(assist).trim() };
+  if (notesRoot) {
+    user.notes = { ...(user.notes || {}), root: notesRoot };
+    // No files or dirs listed: read every Markdown file under the root.
+    if (!user.notes.files?.length && !user.notes.dirs?.length) user.notes.dirs = ['.'];
+  } else if (user.notes) user.notes.root = null;
+
+  // The profile and notes path are personal: private folder, file mode 600.
+  fs.mkdirSync(path.dirname(USER_CONFIG), { recursive: true, mode: 0o700 });
+  const tmp = `${USER_CONFIG}.tmp-${process.pid}`;
+  fs.writeFileSync(tmp, JSON.stringify(user, null, 2) + '\n', { mode: 0o600 });
+  fs.renameSync(tmp, USER_CONFIG);
+  fs.chmodSync(USER_CONFIG, 0o600);
+
+  const pr = user.profile;
+  say(`Saved ${USER_CONFIG}`);
+  say(`  name: ${pr.name || '(not set: the AI says "the user")'}`);
+  say(`  about: ${pr.about ? (pr.about.length > 70 ? `${pr.about.slice(0, 70)}…` : pr.about) : '(not set)'}`);
+  say(`  hint language: ${pr.assistLanguage || 'off'}`);
+  say(`  notes: ${notesRoot || 'none'}`);
+
+  // Reload so the checks see the config just written (llm.claudeBin, for one).
+  await loadSettings({ seedVocab: true, quiet: true }).catch(() => {});
+  say('\nChecks');
+  const list = checks();
+  for (const c of list) say(`  ${c.ok ? '✓' : c.optional ? '!' : '✗'} ${c.text}${c.ok ? '' : `\n      ${c.fix}`}`);
+  const failed = list.some((c) => !c.ok && !c.optional);
+
+  say('\nNext');
+  say('  earpiece demo        a sample meeting in your browser, no permissions needed');
+  if (fs.existsSync(APP_BIN)) say('  earpiece selftest    grant Microphone and System Audio, then check both');
+  say('  earpiece start --title "Weekly sync" --with "Maya, Diego"');
+  if (cfg?.vocab?.source) say(`\nNames and jargon of your calls go in ${cfg.vocab.source} (see docs/CONFIGURATION.md).`);
+  return failed ? 1 : 0;
+}
+
+// ---------- main ----------
+
+const HELP = `Earpiece ${VERSION}: a live AI copilot for your calls, on your Mac.
+
+Usage
+  earpiece setup [--name "Jordan Lee"] [--about "..."] [--assist-language Portuguese] [--notes ~/notes] [--yes]
+                     your profile for the AI (~/.earpiece/config.json) and a requirements check
+  earpiece start [--title "Planning"] [--with "Maya, Diego"] [--type ${MEETING_TYPES.join('|')}]
+                 [--locale en-US|pt-BR|...] [--record] [--share-panel] [--no-app] [--no-open]
+                     start the server and the capture app (the panel floats over your call)
+  earpiece stop      close the meeting (saves it, writes the recap), the app and the server
+  earpiece status    what is running: meeting, capture, AI, plan usage
+  earpiece logs [-f] [-n 200]
+                     the server log
+  earpiece demo [--speed 2] [--no-open]
+                     a sample meeting in your browser, no permissions needed
+  earpiece selftest  check the microphone and system audio (10 s; up to 90 s on the first run)
+  earpiece version
+
+Options for start
+  --title          meeting title (file name and header)
+  --with           who is on the call, comma separated
+  --type           meeting type for the header (guessed from the title when missing)
+  --locale         language of the call for the on-device recognizer
+  --record         record this call's audio for the post-call pass (off by default)
+  --share-panel    show the panel in screen shares and screenshots (hidden by default)
+  --no-app         server and meeting only, panel in the browser (no capture)
+  --no-open        do not open the browser`;
+
+const COMMANDS = {
+  start: { run: cmdStart, opts: { title: 'str', with: 'str', type: 'str', locale: 'str', record: 'bool', 'share-panel': 'bool', 'no-app': 'bool', 'no-open': 'bool' } },
+  stop: { run: cmdStop },
+  status: { run: cmdStatus },
+  logs: { run: cmdLogs, opts: { f: 'bool', follow: 'bool', n: 'str', lines: 'str' } },
+  demo: { run: cmdDemo, opts: { speed: 'str', fixture: 'str', 'no-open': 'bool' } },
+  selftest: { run: cmdSelftest },
+  setup: { run: cmdSetup, opts: { name: 'str', about: 'str', 'assist-language': 'str', notes: 'str', yes: 'bool' } },
+};
+
+async function main() {
+  const [cmd = 'help', ...rest] = process.argv.slice(2);
+  if (['help', '--help', '-h'].includes(cmd)) { say(HELP); return; }
+  if (['version', '--version', '-v'].includes(cmd)) { say(VERSION); return; }
+  const c = COMMANDS[cmd];
+  if (!c) throw usage(`unknown command: ${cmd}`);
+  const o = parseArgs(rest, c.opts || {});
+  // setup must run even when the current config is broken: it reports that itself.
+  if (cmd === 'setup') await loadSettings({ quiet: true }).catch(() => {});
+  else await loadSettings();
+  return c.run(o);
+}
+
+// Exit explicitly (fetch keep-alive sockets would hold the process open), but
+// only after stdout/stderr drain: on macOS pipes are async and process.exit
+// would cut the output short. `logs` returns null: tail owns the terminal.
+const drain = (s) => new Promise((r) => s.write('', r));
+main().then(
+  (code) => (code === null ? null : code ?? 0),
+  (e) => {
+    console.error(e.usage ? `earpiece: ${e.message}\nRun \`earpiece help\` for usage.` : e.message);
+    return Number.isInteger(e.code) ? e.code : 1;
+  },
+).then(async (code) => {
+  if (code === null) return;
+  await drain(process.stdout); await drain(process.stderr);
+  process.exit(code);
+});

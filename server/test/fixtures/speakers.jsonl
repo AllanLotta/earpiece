@@ -1,0 +1,24 @@
+{"at":0,"type":"hello","v":2,"mode":"file","locale":"en-US","streams":["me","them"],"features":["spk","voice","words"]}
+{"at":0.1,"type":"status","level":"info","code":"diar_ready","message":"fake diarization (fixture)"}
+{"at":5.7,"type":"spk","speaker":"them","t0":1,"t1":4.8,"spk":"S1","conf":0.93,"src":"diar"}
+{"at":5.6,"type":"final","speaker":"them","seg":1,"t0":1,"t1":4.6,"text":"Okay, let's get started with the release plan.","words":[[1,1.4,"Okay,"],[1.45,1.85,"let's"],[1.9,2.3,"get"],[2.35,2.75,"started"],[2.8,3.2,"with"],[3.25,3.65,"the"],[3.7,4.1,"release"],[4.15,4.55,"plan."]]}
+{"at":10.1,"type":"spk","speaker":"them","t0":5,"t1":9.2,"spk":"S1","conf":0.93,"src":"diar"}
+{"at":10,"type":"final","speaker":"them","seg":2,"t0":5,"t1":9,"text":"We ship the partner app build on Friday.","words":[[5,5.45,"We"],[5.5,5.95,"ship"],[6,6.45,"the"],[6.5,6.95,"partner"],[7,7.45,"app"],[7.5,7.95,"build"],[8,8.45,"on"],[8.5,8.95,"Friday."]]}
+{"at":10,"type":"voice","speaker":"them","spk":"S1","dur":10.4,"model":"wespeaker","emb":[0.98773,0,0,0,0,0.14816,0,0.04939,0,0,0,0,0,0,0,0]}
+{"at":14,"type":"spk","speaker":"them","t0":10,"t1":13.1,"spk":"S2","conf":0.93,"src":"diar"}
+{"at":15.9,"type":"spk","speaker":"them","t0":13.3,"t1":15.2,"spk":"S3","conf":0.93,"src":"diar"}
+{"at":16,"type":"final","speaker":"them","seg":3,"t0":10,"t1":15,"text":"I can take the upload retry ticket this sprint. Sounds good, that works for me.","words":[[10,10.28,"I"],[10.33,10.62,"can"],[10.67,10.95,"take"],[11,11.28,"the"],[11.33,11.62,"upload"],[11.67,11.95,"retry"],[12,12.28,"ticket"],[12.33,12.62,"this"],[12.67,12.95,"sprint."],[13.4,13.62,"Sounds"],[13.67,13.88,"good,"],[13.93,14.15,"that"],[14.2,14.42,"works"],[14.47,14.68,"for"],[14.73,14.95,"me."]]}
+{"at":21,"type":"spk","speaker":"them","t0":16,"t1":20.1,"spk":"S3","conf":0.93,"src":"diar"}
+{"at":21,"type":"final","speaker":"them","seg":4,"t0":16,"t1":20,"text":"Jordan, what do you think about the OTA policy for the partner app?","words":[[16,16.26,"Jordan,"],[16.31,16.57,"what"],[16.62,16.87,"do"],[16.92,17.18,"you"],[17.23,17.49,"think"],[17.54,17.8,"about"],[17.85,18.1,"the"],[18.15,18.41,"OTA"],[18.46,18.72,"policy"],[18.77,19.03,"for"],[19.08,19.33,"the"],[19.38,19.64,"partner"],[19.69,19.95,"app?"]]}
+{"at":20.5,"type":"level","speaker":"them","rms":0.001,"t":20.5}
+{"at":21,"type":"level","speaker":"them","rms":0.001,"t":21}
+{"at":21.5,"type":"level","speaker":"them","rms":0.001,"t":21.5}
+{"at":25,"type":"partial","speaker":"me","seg":1,"t0":22,"t1":24,"text":"I'd keep runtime version"}
+{"at":27,"type":"final","speaker":"me","seg":1,"t0":22,"t1":26,"text":"I'd keep runtime version per native build and use a staging channel first."}
+{"at":32.1,"type":"spk","speaker":"them","t0":28,"t1":31.2,"spk":"S1","conf":0.93,"src":"diar"}
+{"at":32,"type":"final","speaker":"them","seg":5,"t0":28,"t1":31,"text":"Thanks, Priya. Diego, can you share the ticket link?","words":[[28,28.28,"Thanks,"],[28.33,28.62,"Priya."],[28.67,28.95,"Diego,"],[29,29.28,"can"],[29.33,29.62,"you"],[29.67,29.95,"share"],[30,30.28,"the"],[30.33,30.62,"ticket"],[30.67,30.95,"link?"]]}
+{"at":36,"type":"final","speaker":"them","seg":6,"t0":32,"t1":35,"text":"Sure, I'll paste it in the channel.","words":[[32,32.38,"Sure,"],[32.43,32.81,"I'll"],[32.86,33.24,"paste"],[33.29,33.66,"it"],[33.71,34.09,"in"],[34.14,34.52,"the"],[34.57,34.95,"channel."]]}
+{"at":36.6,"type":"spk","speaker":"them","t0":32,"t1":35.1,"spk":"S2","conf":0.93,"src":"diar"}
+{"at":36,"type":"voice","speaker":"them","spk":"S2","dur":10.2,"model":"wespeaker","emb":[0,0,0.98058,0.19612,0,0,0,0,0,0,0,0,0,0,0,0]}
+{"at":36.5,"type":"voice","speaker":"them","spk":"S3","dur":10,"model":"wespeaker","emb":[0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0]}
+{"at":38,"type":"bye"}

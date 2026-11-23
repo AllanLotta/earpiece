@@ -1,0 +1,135 @@
+name: Release
+
+# Push a tag like v0.1.0 (matching the VERSION file) to build and publish a
+# release. A manual run builds the zip and keeps it as a workflow artifact.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    # The app needs the macOS 26 SDK (Xcode 26).
+    runs-on: macos-26
+    env:
+      HAS_SIGNING: ${{ secrets.MACOS_CERTIFICATE_P12 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check version
+        id: version
+        run: |
+          V=$(tr -d '[:space:]' < VERSION)
+          if [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" != "v$V" ]]; then
+            echo "Tag $GITHUB_REF_NAME doesn't match VERSION $V"; exit 1
+          fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+
+      - name: Server tests
+        working-directory: server
+        run: node --test test/*.test.mjs
+
+      # Optional: Developer ID signing + notarization, enabled when these secrets exist:
+      # MACOS_CERTIFICATE_P12 (base64), MACOS_CERTIFICATE_PASSWORD, MACOS_SIGN_ID,
+      # NOTARY_APPLE_ID, NOTARY_TEAM_ID, NOTARY_PASSWORD (app-specific password).
+      # Without them the app is ad-hoc signed.
+      - name: Import signing certificate
+        if: env.HAS_SIGNING == 'true'
+        env:
+          P12: ${{ secrets.MACOS_CERTIFICATE_P12 }}
+          P12_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+        run: |
+          KEYCHAIN=$RUNNER_TEMP/signing.keychain-db
+          security create-keychain -p ci "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p ci "$KEYCHAIN"
+          echo "$P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -P "$P12_PASSWORD" -f pkcs12 -k "$KEYCHAIN" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -k ci "$KEYCHAIN" >/dev/null
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          rm -f "$RUNNER_TEMP/cert.p12"
+
+      - name: Build the app
+        env:
+          # Empty = ad-hoc signature (app/build.sh).
+          EARPIECE_SIGN_ID: ${{ env.HAS_SIGNING == 'true' && secrets.MACOS_SIGN_ID || '' }}
+        run: app/build.sh
+
+      - name: Notarize
+        if: env.HAS_SIGNING == 'true'
+        env:
+          APPLE_ID: ${{ secrets.NOTARY_APPLE_ID }}
+          TEAM_ID: ${{ secrets.NOTARY_TEAM_ID }}
+          PASSWORD: ${{ secrets.NOTARY_PASSWORD }}
+        run: |
+          ditto -c -k --keepParent app/build/Earpiece.app "$RUNNER_TEMP/notarize.zip"
+          xcrun notarytool submit "$RUNNER_TEMP/notarize.zip" --apple-id "$APPLE_ID" --team-id "$TEAM_ID" --password "$PASSWORD" --wait
+          xcrun stapler staple app/build/Earpiece.app
+
+      - name: Verify signature
+        if: env.HAS_SIGNING == 'true'
+        run: |
+          codesign --verify --strict --verbose=2 app/build/Earpiece.app
+          spctl --assess --type execute --verbose=2 app/build/Earpiece.app
+          xcrun stapler validate app/build/Earpiece.app
+
+      # Same layout as a clone, so bin/earpiece and the server find the app
+      # where they expect it (app/build/Earpiece.app) and install.sh skips the build.
+      - name: Package
+        env:
+          V: ${{ steps.version.outputs.version }}
+        run: |
+          STAGE="dist/Earpiece-$V"
+          mkdir -p "$STAGE/app/build"
+          for f in bin server docs test package.json install.sh uninstall.sh VERSION README.md LICENSE CHANGELOG.md; do
+            [[ -e "$f" ]] && cp -R "$f" "$STAGE/"
+          done
+          ditto app/build/Earpiece.app "$STAGE/app/build/Earpiece.app"
+          (cd dist && ditto -c -k --keepParent "Earpiece-$V" "Earpiece-$V-macos.zip")
+          (cd dist && shasum -a 256 "Earpiece-$V-macos.zip" > "Earpiece-$V-macos.zip.sha256")
+          rm -rf "$STAGE"
+          ls -l dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Earpiece-${{ steps.version.outputs.version }}-macos
+          path: dist/*
+
+      - name: Publish release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ steps.version.outputs.version }}
+        run: |
+          # This version's section of CHANGELOG.md: from its "## ... <version>" heading to the next "## ".
+          awk -v v="$V" '
+            /^## / { if (found) exit; if (index($0, v)) { found = 1; next } }
+            found { print }
+          ' CHANGELOG.md > notes.md 2>/dev/null || true
+          [[ -s notes.md ]] || echo "See CHANGELOG.md." > notes.md
+          cat >> notes.md <<NOTES
+
+          ### Install
+          Needs macOS 26, Node 22 and Claude Code logged in with your Claude plan.
+          \`\`\`bash
+          unzip Earpiece-$V-macos.zip && cd Earpiece-$V
+          ./install.sh        # links the earpiece command (the app is already built)
+          earpiece setup
+          earpiece demo
+          \`\`\`
+          NOTES
+          if [[ "$HAS_SIGNING" != "true" ]]; then
+            printf '\nThis build is ad-hoc signed, not notarized: macOS may refuse to open the downloaded app. Building from source (`./install.sh` in a clone) avoids that.\n' >> notes.md
+          fi
+          if gh release view "v$V" >/dev/null 2>&1; then
+            gh release upload "v$V" dist/* --clobber
+          else
+            gh release create "v$V" dist/* --title "Earpiece $V" --notes-file notes.md
+          fi

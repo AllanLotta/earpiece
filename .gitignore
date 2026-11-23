@@ -1,0 +1,23 @@
+# Swift build output
+app/.build/
+app/build/
+app/.swiftpm/
+*.xcodeproj/
+DerivedData/
+
+# Release packaging
+dist/
+*.zip
+
+# Local state that must never be committed (transcripts, voices, audio)
+.earpiece/
+*.m4a
+voices.json
+
+# Node / editors / macOS
+node_modules/
+npm-debug.log*
+.DS_Store
+.vscode/
+.idea/
+*.swp

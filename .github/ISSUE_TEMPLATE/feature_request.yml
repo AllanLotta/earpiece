@@ -1,0 +1,20 @@
+name: Feature request
+description: An idea that would make Earpiece more useful on your calls.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What happens on a call today that this would fix? A concrete moment helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like
+      description: How it could work. A new button may only need a prompt file in server/prompts/buttons/.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered

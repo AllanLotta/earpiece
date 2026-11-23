@@ -1,0 +1,20 @@
+{
+  "_readme": ["Test vocabulary: a fictional team. Tests copy it into a temp dir."],
+  "terms": [
+    {"term":"Jordan Lee","kind":"person","rule":"context","spoken":["Jordan"],"heard":["Jordon","Jordyn","Gordon"],"context":"the user (\"Me\" in the transcript), mobile engineer"},
+    {"term":"Anneliese Park","kind":"person","rule":"context","spoken":["Anneliese"],"heard":[],"context":"engineering manager"},
+    {"term":"Diego Ramos","kind":"person","rule":"context","spoken":["Diego"],"heard":["Deago"],"context":"backend engineer, owns the sync API"},
+    {"term":"Ingrid Holm","kind":"person","rule":"context","spoken":["Ingrid"],"heard":[],"context":"data engineer"},
+    {"term":"Maya Chen","kind":"person","rule":"context","spoken":["Maya"],"heard":["Myah","Mire"],"context":"product manager for the mobile app"},
+    {"term":"Priya Nair","kind":"person","rule":"context","spoken":["Priya"],"heard":[],"context":"product designer"},
+    {"term":"Sam Okafor","kind":"person","rule":"context","spoken":["Sam"],"heard":[],"context":"QA lead"},
+    {"term":"Atlas","kind":"product","rule":"context","spoken":[],"heard":[],"context":"the internal admin dashboard","audio":false},
+    {"term":"Fieldbook","kind":"product","rule":"context","spoken":[],"heard":["field book"],"context":"the mobile app for field teams","near":["app","release","build","offline"]},
+    {"term":"Centauri","kind":"technical","rule":"always","spoken":[],"heard":["century"],"context":"the in-house crash reporter"},
+    {"term":"GraphQL","kind":"technical","rule":"always","spoken":[],"heard":["graph QL"],"context":""},
+    {"term":"Kubernetes","kind":"technical","rule":"context","spoken":["kube","k8s"],"heard":["cube"],"context":"","near":["cluster","pods","deploy","nodes"],"avoid":["rubik","ice"]},
+    {"term":"TestFlight","kind":"technical","rule":"always","spoken":[],"heard":["test flight"],"context":"iOS beta builds","near":["build","builds","ios","beta","testers"]},
+    {"term":"Zustand","kind":"technical","rule":"always","spoken":[],"heard":["zoo stand"],"context":"React state library","near":["store","state","redux"]},
+    {"term":"Move","kind":"product","rule":"never","spoken":[],"heard":[],"context":"old name of the field app","active":false}
+  ]
+}

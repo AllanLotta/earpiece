@@ -1,0 +1,21 @@
+{
+  "_readme": [
+    "Earpiece vocabulary: one term per line. Edit it by hand or ask an AI to; the server re-reads it within a second, even mid-call.",
+    "term: the right spelling. kind: person | product | technical | company | acronym. spoken: how people usually say it (\"Maya\" for Maya Chen).",
+    "heard: how speech-to-text tends to get it wrong (\"Myah\"). context: one line for the AI (who they are, what it is).",
+    "rule: always (swap a heard form without asking for context, unless it is a common English word) | context (swap only with evidence: a vocative, nearby work words) | never (only tell the AI).",
+    "Optional: near (words that prove this term is meant; required to swap a common English word such as \"test flight\"), avoid (words that forbid the swap), active: false (switch off without deleting), audio: true | false (force the term into or out of the on-device audio check; by default it covers first names of people and terms that are not common English words).",
+    "The example people below are inactive: replace them with your own team, or set \"active\": true."
+  ],
+  "terms": [
+    {"term":"Diego Ramos","kind":"person","rule":"context","spoken":["Diego"],"heard":["Diago"],"context":"backend engineer, owns the sync API (example)","active":false},
+    {"term":"Maya Chen","kind":"person","rule":"context","spoken":["Maya"],"heard":["Myah"],"context":"product manager for the mobile app (example)","active":false},
+    {"term":"Priya Nair","kind":"person","rule":"context","spoken":["Priya"],"heard":["Pria"],"context":"product designer (example)","active":false},
+    {"term":"Sam Okafor","kind":"person","rule":"context","spoken":["Sam"],"heard":[],"context":"QA lead (example)","active":false},
+    {"term":"GraphQL","kind":"technical","rule":"always","spoken":[],"heard":["graph QL","graph Q L"],"context":""},
+    {"term":"Kubernetes","kind":"technical","rule":"context","spoken":["k8s","kube"],"heard":["cube"],"context":"","near":["cluster","pod","pods","deploy","node","nodes"]},
+    {"term":"PostgreSQL","kind":"technical","rule":"always","spoken":["Postgres"],"heard":["post gres","postgres QL"],"context":""},
+    {"term":"TestFlight","kind":"technical","rule":"always","spoken":[],"heard":["test flight"],"context":"Apple's beta testing for iOS builds","near":["build","builds","ios","beta","testers"]},
+    {"term":"Zustand","kind":"technical","rule":"always","spoken":[],"heard":["zoo stand","zu stand"],"context":"small React state library"}
+  ]
+}

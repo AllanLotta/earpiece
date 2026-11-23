@@ -1,0 +1,1097 @@
+{"at":0,"type":"hello","v":2,"mode":"live","locale":"en-US","streams":["me","them"],"features":["spk"],"title":"Demo: crash spike and offline mode","user":"Jordan Lee","participants":["Maya","Diego"]}
+{"at":0.2,"type":"status","level":"info","code":"ready","message":"speech recognizer ready (en-US)"}
+{"at":0.51,"type":"level","speaker":"me","rms":0.0033}
+{"at":0.52,"type":"level","speaker":"them","rms":0.0038}
+{"at":1.01,"type":"level","speaker":"me","rms":0.0021}
+{"at":1.02,"type":"level","speaker":"them","rms":0.0035}
+{"at":1.51,"type":"level","speaker":"me","rms":0.0026}
+{"at":1.52,"type":"level","speaker":"them","rms":0.0025}
+{"at":2.01,"type":"level","speaker":"me","rms":0.0014}
+{"at":2.02,"type":"level","speaker":"them","rms":0.0587}
+{"at":2.51,"type":"level","speaker":"me","rms":0.0026}
+{"at":2.52,"type":"level","speaker":"them","rms":0.0347}
+{"at":2.65,"type":"partial","speaker":"them","seg":0,"t0":2,"t1":2.5,"text":"okay"}
+{"at":3.01,"type":"level","speaker":"me","rms":0.0018}
+{"at":3.02,"type":"level","speaker":"them","rms":0.0305}
+{"at":3.19,"type":"partial","speaker":"them","seg":0,"t0":2,"t1":3.04,"text":"okay looks"}
+{"at":3.51,"type":"level","speaker":"me","rms":0.0015}
+{"at":3.52,"type":"level","speaker":"them","rms":0.0458}
+{"at":3.68,"type":"partial","speaker":"them","seg":0,"t0":2,"t1":3.53,"text":"okay looks like we're"}
+{"at":4.01,"type":"level","speaker":"me","rms":0.0019}
+{"at":4.02,"type":"level","speaker":"them","rms":0.0566}
+{"at":4.22,"type":"partial","speaker":"them","seg":0,"t0":2,"t1":4.07,"text":"okay looks like we're all"}
+{"at":4.42,"type":"spk","speaker":"them","t0":1.95,"t1":4.32,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":4.51,"type":"level","speaker":"me","rms":0.004}
+{"at":4.52,"type":"level","speaker":"them","rms":0.0026}
+{"at":4.57,"type":"final","speaker":"them","seg":0,"t0":2,"t1":4.22,"text":"Okay, looks like we're all here."}
+{"at":5.01,"type":"level","speaker":"me","rms":0.0027}
+{"at":5.02,"type":"level","speaker":"them","rms":0.0754}
+{"at":5.17,"type":"partial","speaker":"them","seg":1,"t0":4.52,"t1":5.02,"text":"thanks"}
+{"at":5.51,"type":"level","speaker":"me","rms":0.0038}
+{"at":5.52,"type":"level","speaker":"them","rms":0.0766}
+{"at":5.7,"type":"partial","speaker":"them","seg":1,"t0":4.52,"t1":5.55,"text":"thanks for"}
+{"at":6.01,"type":"level","speaker":"me","rms":0.0027}
+{"at":6.02,"type":"level","speaker":"them","rms":0.0671}
+{"at":6.28,"type":"partial","speaker":"them","seg":1,"t0":4.52,"t1":6.13,"text":"thanks for jumping on"}
+{"at":6.51,"type":"level","speaker":"me","rms":0.0013}
+{"at":6.52,"type":"level","speaker":"them","rms":0.0376}
+{"at":6.87,"type":"partial","speaker":"them","seg":1,"t0":4.52,"t1":6.72,"text":"thanks for jumping on this"}
+{"at":7.01,"type":"level","speaker":"me","rms":0.0024}
+{"at":7.02,"type":"level","speaker":"them","rms":0.0766}
+{"at":7.33,"type":"partial","speaker":"them","seg":1,"t0":4.52,"t1":7.18,"text":"thanks for jumping on this should be"}
+{"at":7.51,"type":"level","speaker":"me","rms":0.003}
+{"at":7.52,"type":"level","speaker":"them","rms":0.031}
+{"at":7.69,"type":"spk","speaker":"them","t0":4.47,"t1":7.59,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":7.77,"type":"final","speaker":"them","seg":1,"t0":4.52,"t1":7.49,"text":"Thanks for jumping on, this should be quick."}
+{"at":8.01,"type":"level","speaker":"me","rms":0.0016}
+{"at":8.02,"type":"level","speaker":"them","rms":0.0033}
+{"at":8.51,"type":"level","speaker":"me","rms":0.0034}
+{"at":8.52,"type":"level","speaker":"them","rms":0.0032}
+{"at":9.01,"type":"level","speaker":"me","rms":0.0034}
+{"at":9.02,"type":"level","speaker":"them","rms":0.0022}
+{"at":9.51,"type":"level","speaker":"me","rms":0.0011}
+{"at":9.52,"type":"level","speaker":"them","rms":0.0409}
+{"at":10.01,"type":"level","speaker":"me","rms":0.003}
+{"at":10.02,"type":"level","speaker":"them","rms":0.0645}
+{"at":10.14,"type":"partial","speaker":"them","seg":2,"t0":9.49,"t1":9.99,"text":"two"}
+{"at":10.51,"type":"level","speaker":"me","rms":0.0023}
+{"at":10.52,"type":"level","speaker":"them","rms":0.0609}
+{"at":10.61,"type":"partial","speaker":"them","seg":2,"t0":9.49,"t1":10.46,"text":"two things"}
+{"at":10.8,"type":"spk","speaker":"them","t0":9.44,"t1":10.7,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":10.86,"type":"final","speaker":"them","seg":2,"t0":9.49,"t1":10.6,"text":"Two things today."}
+{"at":11.01,"type":"level","speaker":"me","rms":0.0017}
+{"at":11.02,"type":"level","speaker":"them","rms":0.0446}
+{"at":11.51,"type":"level","speaker":"me","rms":0.001}
+{"at":11.52,"type":"level","speaker":"them","rms":0.0739}
+{"at":11.55,"type":"partial","speaker":"them","seg":3,"t0":10.9,"t1":11.4,"text":"the"}
+{"at":12.01,"type":"level","speaker":"me","rms":0.0038}
+{"at":12.02,"type":"level","speaker":"them","rms":0.0349}
+{"at":12.05,"type":"partial","speaker":"them","seg":3,"t0":10.9,"t1":11.9,"text":"the crash"}
+{"at":12.51,"type":"partial","speaker":"them","seg":3,"t0":10.9,"t1":12.36,"text":"the crash spike"}
+{"at":12.51,"type":"level","speaker":"me","rms":0.0022}
+{"at":12.52,"type":"level","speaker":"them","rms":0.0467}
+{"at":12.97,"type":"partial","speaker":"them","seg":3,"t0":10.9,"t1":12.82,"text":"the crash spike from tuesday's"}
+{"at":13.01,"type":"level","speaker":"me","rms":0.0033}
+{"at":13.02,"type":"level","speaker":"them","rms":0.0741}
+{"at":13.51,"type":"level","speaker":"me","rms":0.0013}
+{"at":13.52,"type":"partial","speaker":"them","seg":3,"t0":10.9,"t1":13.37,"text":"the crash spike from tuesday's release"}
+{"at":13.52,"type":"level","speaker":"them","rms":0.0404}
+{"at":14.01,"type":"level","speaker":"me","rms":0.0013}
+{"at":14.02,"type":"level","speaker":"them","rms":0.0638}
+{"at":14.11,"type":"partial","speaker":"them","seg":3,"t0":10.9,"t1":13.96,"text":"the crash spike from tuesday's release and whether"}
+{"at":14.51,"type":"level","speaker":"me","rms":0.002}
+{"at":14.52,"type":"level","speaker":"them","rms":0.0555}
+{"at":14.68,"type":"partial","speaker":"them","seg":3,"t0":10.9,"t1":14.53,"text":"the crash spike from tuesday's release and whether offline"}
+{"at":15.01,"type":"level","speaker":"me","rms":0.0039}
+{"at":15.02,"type":"level","speaker":"them","rms":0.0424}
+{"at":15.24,"type":"partial","speaker":"them","seg":3,"t0":10.9,"t1":15.09,"text":"the crash spike from tuesday's release and whether offline mode can"}
+{"at":15.51,"type":"level","speaker":"me","rms":0.003}
+{"at":15.52,"type":"level","speaker":"them","rms":0.0793}
+{"at":15.7,"type":"partial","speaker":"them","seg":3,"t0":10.9,"t1":15.55,"text":"the crash spike from tuesday's release and whether offline mode can make"}
+{"at":16.01,"type":"level","speaker":"me","rms":0.0039}
+{"at":16.02,"type":"level","speaker":"them","rms":0.0624}
+{"at":16.24,"type":"partial","speaker":"them","seg":3,"t0":10.9,"t1":16.09,"text":"the crash spike from tuesday's release and whether offline mode can make the next"}
+{"at":16.51,"type":"level","speaker":"me","rms":0.0031}
+{"at":16.52,"type":"level","speaker":"them","rms":0.0591}
+{"at":16.65,"type":"spk","speaker":"them","t0":10.85,"t1":16.55,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":16.73,"type":"final","speaker":"them","seg":3,"t0":10.9,"t1":16.45,"text":"The crash spike from Tuesday's release, and whether offline mode can make the next one."}
+{"at":17.01,"type":"level","speaker":"me","rms":0.0035}
+{"at":17.02,"type":"level","speaker":"them","rms":0.0029}
+{"at":17.51,"type":"level","speaker":"me","rms":0.0026}
+{"at":17.52,"type":"level","speaker":"them","rms":0.0697}
+{"at":18.01,"type":"level","speaker":"me","rms":0.0025}
+{"at":18.02,"type":"level","speaker":"them","rms":0.0353}
+{"at":18.1,"type":"partial","speaker":"them","seg":4,"t0":17.45,"t1":17.95,"text":"on"}
+{"at":18.51,"type":"level","speaker":"me","rms":0.0018}
+{"at":18.52,"type":"level","speaker":"them","rms":0.0798}
+{"at":18.69,"type":"partial","speaker":"them","seg":4,"t0":17.45,"t1":18.54,"text":"on the"}
+{"at":19.01,"type":"level","speaker":"me","rms":0.0036}
+{"at":19.02,"type":"level","speaker":"them","rms":0.0799}
+{"at":19.15,"type":"partial","speaker":"them","seg":4,"t0":17.45,"t1":19,"text":"on the crash crash-free"}
+{"at":19.51,"type":"level","speaker":"me","rms":0.003}
+{"at":19.52,"type":"level","speaker":"them","rms":0.0374}
+{"at":19.72,"type":"partial","speaker":"them","seg":4,"t0":17.45,"t1":19.57,"text":"on the crash crash-free sessions"}
+{"at":20.01,"type":"level","speaker":"me","rms":0.003}
+{"at":20.02,"type":"level","speaker":"them","rms":0.0435}
+{"at":20.19,"type":"partial","speaker":"them","seg":4,"t0":17.45,"t1":20.04,"text":"on the crash crash-free sessions dropped"}
+{"at":20.51,"type":"level","speaker":"me","rms":0.004}
+{"at":20.52,"type":"level","speaker":"them","rms":0.0617}
+{"at":20.64,"type":"partial","speaker":"them","seg":4,"t0":17.45,"t1":20.49,"text":"on the crash crash-free sessions dropped from 996"}
+{"at":21.01,"type":"level","speaker":"me","rms":0.0016}
+{"at":21.02,"type":"level","speaker":"them","rms":0.0775}
+{"at":21.2,"type":"partial","speaker":"them","seg":4,"t0":17.45,"t1":21.05,"text":"on the crash crash-free sessions dropped from 996 to"}
+{"at":21.51,"type":"level","speaker":"me","rms":0.0026}
+{"at":21.52,"type":"level","speaker":"them","rms":0.0387}
+{"at":21.76,"type":"partial","speaker":"them","seg":4,"t0":17.45,"t1":21.61,"text":"on the crash crash-free sessions dropped from 996 to 978 percent"}
+{"at":22.01,"type":"level","speaker":"me","rms":0.0033}
+{"at":22.02,"type":"level","speaker":"them","rms":0.032}
+{"at":22.34,"type":"partial","speaker":"them","seg":4,"t0":17.45,"t1":22.19,"text":"on the crash crash-free sessions dropped from 996 to 978 percent on"}
+{"at":22.51,"type":"level","speaker":"me","rms":0.0011}
+{"at":22.52,"type":"level","speaker":"them","rms":0.048}
+{"at":22.91,"type":"partial","speaker":"them","seg":4,"t0":17.45,"t1":22.76,"text":"on the crash crash-free sessions dropped from 996 to 978 percent on android after"}
+{"at":23.01,"type":"level","speaker":"me","rms":0.0031}
+{"at":23.02,"type":"level","speaker":"them","rms":0.0705}
+{"at":23.49,"type":"partial","speaker":"them","seg":4,"t0":17.45,"t1":23.34,"text":"on the crash crash-free sessions dropped from 996 to 978 percent on android after 42"}
+{"at":23.51,"type":"level","speaker":"me","rms":0.0014}
+{"at":23.52,"type":"level","speaker":"them","rms":0.0589}
+{"at":23.95,"type":"spk","speaker":"them","t0":17.4,"t1":23.85,"spk":"S2","conf":0.9,"src":"diar"}
+{"at":24,"type":"final","speaker":"them","seg":4,"t0":17.45,"t1":23.75,"text":"On the crash, crash-free sessions dropped from 99.6 to 97.8 percent on Android after 4.2 went out."}
+{"at":24.01,"type":"level","speaker":"me","rms":0.0028}
+{"at":24.02,"type":"level","speaker":"them","rms":0.0026}
+{"at":24.51,"type":"level","speaker":"me","rms":0.0015}
+{"at":24.52,"type":"level","speaker":"them","rms":0.0025}
+{"at":25.01,"type":"level","speaker":"me","rms":0.0021}
+{"at":25.02,"type":"level","speaker":"them","rms":0.0015}
+{"at":25.51,"type":"level","speaker":"me","rms":0.003}
+{"at":25.52,"type":"level","speaker":"them","rms":0.0019}
+{"at":26.01,"type":"level","speaker":"me","rms":0.0014}
+{"at":26.02,"type":"level","speaker":"them","rms":0.0013}
+{"at":26.51,"type":"level","speaker":"me","rms":0.0035}
+{"at":26.52,"type":"level","speaker":"them","rms":0.0555}
+{"at":27.01,"type":"level","speaker":"me","rms":0.0035}
+{"at":27.02,"type":"level","speaker":"them","rms":0.0738}
+{"at":27.15,"type":"partial","speaker":"them","seg":5,"t0":26.5,"t1":27,"text":"almost"}
+{"at":27.51,"type":"level","speaker":"me","rms":0.0038}
+{"at":27.52,"type":"level","speaker":"them","rms":0.0397}
+{"at":27.65,"type":"partial","speaker":"them","seg":5,"t0":26.5,"t1":27.5,"text":"almost all"}
+{"at":28.01,"type":"level","speaker":"me","rms":0.0039}
+{"at":28.02,"type":"level","speaker":"them","rms":0.0396}
+{"at":28.12,"type":"partial","speaker":"them","seg":5,"t0":26.5,"t1":27.97,"text":"almost all of"}
+{"at":28.51,"type":"level","speaker":"me","rms":0.0024}
+{"at":28.52,"type":"level","speaker":"them","rms":0.0451}
+{"at":28.67,"type":"partial","speaker":"them","seg":5,"t0":26.5,"t1":28.52,"text":"almost all of it is"}
+{"at":29.01,"type":"level","speaker":"me","rms":0.0028}
+{"at":29.02,"type":"level","speaker":"them","rms":0.0349}
+{"at":29.18,"type":"partial","speaker":"them","seg":5,"t0":26.5,"t1":29.03,"text":"almost all of it is one"}
+{"at":29.51,"type":"level","speaker":"me","rms":0.0013}
+{"at":29.52,"type":"level","speaker":"them","rms":0.0522}
+{"at":29.67,"type":"partial","speaker":"them","seg":5,"t0":26.5,"t1":29.52,"text":"almost all of it is one stack trace"}
+{"at":30.01,"type":"level","speaker":"me","rms":0.0015}
+{"at":30.02,"type":"level","speaker":"them","rms":0.0778}
+{"at":30.24,"type":"partial","speaker":"them","seg":5,"t0":26.5,"t1":30.09,"text":"almost all of it is one stack trace in"}
+{"at":30.51,"type":"level","speaker":"me","rms":0.003}
+{"at":30.52,"type":"level","speaker":"them","rms":0.0641}
+{"at":30.74,"type":"partial","speaker":"them","seg":5,"t0":26.5,"t1":30.59,"text":"almost all of it is one stack trace in the image"}
+{"at":31.01,"type":"level","speaker":"me","rms":0.0012}
+{"at":31.02,"type":"level","speaker":"them","rms":0.06}
+{"at":31.32,"type":"partial","speaker":"them","seg":5,"t0":26.5,"t1":31.17,"text":"almost all of it is one stack trace in the image cache"}
+{"at":31.51,"type":"level","speaker":"me","rms":0.0024}
+{"at":31.52,"type":"level","speaker":"them","rms":0.0396}
+{"at":31.85,"type":"partial","speaker":"them","seg":5,"t0":26.5,"t1":31.7,"text":"almost all of it is one stack trace in the image cache on devices"}
+{"at":32.01,"type":"level","speaker":"me","rms":0.0014}
+{"at":32.02,"type":"level","speaker":"them","rms":0.062}
+{"at":32.34,"type":"partial","speaker":"them","seg":5,"t0":26.5,"t1":32.19,"text":"almost all of it is one stack trace in the image cache on devices with"}
+{"at":32.51,"type":"level","speaker":"me","rms":0.0012}
+{"at":32.52,"type":"level","speaker":"them","rms":0.0603}
+{"at":32.85,"type":"partial","speaker":"them","seg":5,"t0":26.5,"t1":32.7,"text":"almost all of it is one stack trace in the image cache on devices with low"}
+{"at":33,"type":"spk","speaker":"them","t0":26.45,"t1":32.9,"spk":"S2","conf":0.9,"src":"diar"}
+{"at":33.01,"type":"level","speaker":"me","rms":0.0036}
+{"at":33.02,"type":"level","speaker":"them","rms":0.003}
+{"at":33.11,"type":"final","speaker":"them","seg":5,"t0":26.5,"t1":32.8,"text":"Almost all of it is one stack trace in the image cache, on devices with low memory."}
+{"at":33.51,"type":"level","speaker":"me","rms":0.0027}
+{"at":33.52,"type":"level","speaker":"them","rms":0.0014}
+{"at":34.01,"type":"level","speaker":"me","rms":0.0017}
+{"at":34.02,"type":"level","speaker":"them","rms":0.0013}
+{"at":34.51,"type":"level","speaker":"me","rms":0.0013}
+{"at":34.52,"type":"level","speaker":"them","rms":0.0302}
+{"at":35.01,"type":"level","speaker":"me","rms":0.0011}
+{"at":35.02,"type":"level","speaker":"them","rms":0.0583}
+{"at":35.15,"type":"partial","speaker":"them","seg":6,"t0":34.5,"t1":35,"text":"jordan"}
+{"at":35.51,"type":"level","speaker":"me","rms":0.0013}
+{"at":35.52,"type":"level","speaker":"them","rms":0.0528}
+{"at":35.64,"type":"partial","speaker":"them","seg":6,"t0":34.5,"t1":35.49,"text":"jordan you"}
+{"at":36.01,"type":"level","speaker":"me","rms":0.0011}
+{"at":36.02,"type":"level","speaker":"them","rms":0.0753}
+{"at":36.22,"type":"partial","speaker":"them","seg":6,"t0":34.5,"t1":36.07,"text":"jordan you looked at"}
+{"at":36.51,"type":"level","speaker":"me","rms":0.0015}
+{"at":36.52,"type":"level","speaker":"them","rms":0.0467}
+{"at":36.76,"type":"partial","speaker":"them","seg":6,"t0":34.5,"t1":36.61,"text":"jordan you looked at the"}
+{"at":37.01,"type":"level","speaker":"me","rms":0.0013}
+{"at":37.02,"type":"level","speaker":"them","rms":0.0798}
+{"at":37.26,"type":"partial","speaker":"them","seg":6,"t0":34.5,"t1":37.11,"text":"jordan you looked at the cache code"}
+{"at":37.51,"type":"level","speaker":"me","rms":0.0033}
+{"at":37.52,"type":"level","speaker":"them","rms":0.0305}
+{"at":37.82,"type":"partial","speaker":"them","seg":6,"t0":34.5,"t1":37.67,"text":"jordan you looked at the cache code last"}
+{"at":38.01,"type":"level","speaker":"me","rms":0.0023}
+{"at":38.02,"type":"level","speaker":"them","rms":0.0035}
+{"at":38.03,"type":"spk","speaker":"them","t0":34.45,"t1":37.93,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":38.14,"type":"final","speaker":"them","seg":6,"t0":34.5,"t1":37.83,"text":"Jordan, you looked at the cache code last sprint."}
+{"at":38.51,"type":"level","speaker":"me","rms":0.0016}
+{"at":38.52,"type":"level","speaker":"them","rms":0.04}
+{"at":38.78,"type":"partial","speaker":"them","seg":7,"t0":38.13,"t1":38.63,"text":"what"}
+{"at":39.01,"type":"level","speaker":"me","rms":0.0038}
+{"at":39.02,"type":"level","speaker":"them","rms":0.0784}
+{"at":39.32,"type":"partial","speaker":"them","seg":7,"t0":38.13,"t1":39.17,"text":"what do"}
+{"at":39.51,"type":"level","speaker":"me","rms":0.0024}
+{"at":39.52,"type":"level","speaker":"them","rms":0.0679}
+{"at":39.8,"type":"partial","speaker":"them","seg":7,"t0":38.13,"t1":39.65,"text":"what do you think"}
+{"at":40.01,"type":"level","speaker":"me","rms":0.0028}
+{"at":40.02,"type":"level","speaker":"them","rms":0.0716}
+{"at":40.27,"type":"partial","speaker":"them","seg":7,"t0":38.13,"t1":40.12,"text":"what do you think is"}
+{"at":40.51,"type":"level","speaker":"me","rms":0.003}
+{"at":40.52,"type":"level","speaker":"them","rms":0.0636}
+{"at":40.81,"type":"partial","speaker":"them","seg":7,"t0":38.13,"t1":40.66,"text":"what do you think is going"}
+{"at":40.93,"type":"spk","speaker":"them","t0":38.08,"t1":40.83,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":41.01,"type":"level","speaker":"me","rms":0.0021}
+{"at":41.02,"type":"level","speaker":"them","rms":0.0034}
+{"at":41.04,"type":"final","speaker":"them","seg":7,"t0":38.13,"t1":40.73,"text":"What do you think is going on?"}
+{"at":41.51,"type":"level","speaker":"me","rms":0.0014}
+{"at":41.52,"type":"level","speaker":"them","rms":0.0021}
+{"at":42.01,"type":"level","speaker":"me","rms":0.0039}
+{"at":42.02,"type":"level","speaker":"them","rms":0.0038}
+{"at":42.51,"type":"level","speaker":"me","rms":0.0019}
+{"at":42.52,"type":"level","speaker":"them","rms":0.0015}
+{"at":43.01,"type":"level","speaker":"me","rms":0.002}
+{"at":43.02,"type":"level","speaker":"them","rms":0.0027}
+{"at":43.51,"type":"level","speaker":"me","rms":0.0031}
+{"at":43.52,"type":"level","speaker":"them","rms":0.0021}
+{"at":44.01,"type":"level","speaker":"me","rms":0.003}
+{"at":44.02,"type":"level","speaker":"them","rms":0.0037}
+{"at":44.51,"type":"level","speaker":"me","rms":0.0028}
+{"at":44.52,"type":"level","speaker":"them","rms":0.0036}
+{"at":45.01,"type":"level","speaker":"me","rms":0.0638}
+{"at":45.02,"type":"level","speaker":"them","rms":0.0024}
+{"at":45.51,"type":"level","speaker":"me","rms":0.0367}
+{"at":45.52,"type":"level","speaker":"them","rms":0.0037}
+{"at":45.65,"type":"partial","speaker":"me","seg":0,"t0":45,"t1":45.5,"text":"i"}
+{"at":46.01,"type":"level","speaker":"me","rms":0.0501}
+{"at":46.02,"type":"level","speaker":"them","rms":0.002}
+{"at":46.14,"type":"partial","speaker":"me","seg":0,"t0":45,"t1":45.99,"text":"i think"}
+{"at":46.51,"type":"level","speaker":"me","rms":0.0364}
+{"at":46.52,"type":"level","speaker":"them","rms":0.0018}
+{"at":46.66,"type":"partial","speaker":"me","seg":0,"t0":45,"t1":46.51,"text":"i think the"}
+{"at":47.01,"type":"level","speaker":"me","rms":0.0679}
+{"at":47.02,"type":"level","speaker":"them","rms":0.0037}
+{"at":47.12,"type":"partial","speaker":"me","seg":0,"t0":45,"t1":46.97,"text":"i think the new"}
+{"at":47.51,"type":"level","speaker":"me","rms":0.0596}
+{"at":47.52,"type":"level","speaker":"them","rms":0.0029}
+{"at":47.69,"type":"partial","speaker":"me","seg":0,"t0":45,"t1":47.54,"text":"i think the new prefetch"}
+{"at":48.01,"type":"level","speaker":"me","rms":0.0692}
+{"at":48.02,"type":"level","speaker":"them","rms":0.0018}
+{"at":48.17,"type":"partial","speaker":"me","seg":0,"t0":45,"t1":48.02,"text":"i think the new prefetch loads"}
+{"at":48.51,"type":"level","speaker":"me","rms":0.0743}
+{"at":48.52,"type":"level","speaker":"them","rms":0.0026}
+{"at":48.64,"type":"partial","speaker":"me","seg":0,"t0":45,"t1":48.49,"text":"i think the new prefetch loads full size"}
+{"at":49.01,"type":"level","speaker":"me","rms":0.0505}
+{"at":49.02,"type":"level","speaker":"them","rms":0.001}
+{"at":49.25,"type":"final","speaker":"me","seg":0,"t0":45,"t1":48.91,"text":"I think the new prefetch loads full size images."}
+{"at":49.51,"type":"level","speaker":"me","rms":0.0424}
+{"at":49.52,"type":"level","speaker":"them","rms":0.0025}
+{"at":49.86,"type":"partial","speaker":"me","seg":1,"t0":49.21,"t1":49.71,"text":"on"}
+{"at":50.01,"type":"level","speaker":"me","rms":0.0482}
+{"at":50.02,"type":"level","speaker":"them","rms":0.003}
+{"at":50.41,"type":"partial","speaker":"me","seg":1,"t0":49.21,"t1":50.26,"text":"on low"}
+{"at":50.51,"type":"level","speaker":"me","rms":0.0773}
+{"at":50.52,"type":"level","speaker":"them","rms":0.0019}
+{"at":51,"type":"partial","speaker":"me","seg":1,"t0":49.21,"t1":50.85,"text":"on low memory"}
+{"at":51.01,"type":"level","speaker":"me","rms":0.031}
+{"at":51.02,"type":"level","speaker":"them","rms":0.0022}
+{"at":51.48,"type":"partial","speaker":"me","seg":1,"t0":49.21,"t1":51.33,"text":"on low memory phones"}
+{"at":51.51,"type":"level","speaker":"me","rms":0.0305}
+{"at":51.52,"type":"level","speaker":"them","rms":0.0019}
+{"at":52,"type":"partial","speaker":"me","seg":1,"t0":49.21,"t1":51.85,"text":"on low memory phones that can"}
+{"at":52.01,"type":"level","speaker":"me","rms":0.033}
+{"at":52.02,"type":"level","speaker":"them","rms":0.0014}
+{"at":52.51,"type":"partial","speaker":"me","seg":1,"t0":49.21,"t1":52.36,"text":"on low memory phones that can blow"}
+{"at":52.51,"type":"level","speaker":"me","rms":0.0669}
+{"at":52.52,"type":"level","speaker":"them","rms":0.0015}
+{"at":53.01,"type":"level","speaker":"me","rms":0.0379}
+{"at":53.02,"type":"level","speaker":"them","rms":0.0028}
+{"at":53.06,"type":"partial","speaker":"me","seg":1,"t0":49.21,"t1":52.91,"text":"on low memory phones that can blow up"}
+{"at":53.41,"type":"final","speaker":"me","seg":1,"t0":49.21,"t1":53.13,"text":"On low memory phones that can blow up fast."}
+{"at":53.51,"type":"level","speaker":"me","rms":0.0015}
+{"at":53.52,"type":"level","speaker":"them","rms":0.0029}
+{"at":54.01,"type":"level","speaker":"me","rms":0.0039}
+{"at":54.02,"type":"level","speaker":"them","rms":0.0038}
+{"at":54.51,"type":"level","speaker":"me","rms":0.0032}
+{"at":54.52,"type":"level","speaker":"them","rms":0.0485}
+{"at":54.78,"type":"partial","speaker":"them","seg":8,"t0":54.13,"t1":54.63,"text":"got"}
+{"at":55.01,"type":"level","speaker":"me","rms":0.0028}
+{"at":55.02,"type":"level","speaker":"them","rms":0.0031}
+{"at":55.07,"type":"spk","speaker":"them","t0":54.08,"t1":54.97,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":55.21,"type":"final","speaker":"them","seg":8,"t0":54.13,"t1":54.87,"text":"Got it."}
+{"at":55.51,"type":"level","speaker":"me","rms":0.003}
+{"at":55.52,"type":"level","speaker":"them","rms":0.0644}
+{"at":55.82,"type":"partial","speaker":"them","seg":9,"t0":55.17,"t1":55.67,"text":"jordan"}
+{"at":56.01,"type":"level","speaker":"me","rms":0.0032}
+{"at":56.02,"type":"level","speaker":"them","rms":0.0313}
+{"at":56.27,"type":"partial","speaker":"them","seg":9,"t0":55.17,"t1":56.12,"text":"jordan can"}
+{"at":56.51,"type":"level","speaker":"me","rms":0.0011}
+{"at":56.52,"type":"level","speaker":"them","rms":0.0314}
+{"at":56.76,"type":"partial","speaker":"them","seg":9,"t0":55.17,"t1":56.61,"text":"jordan can we"}
+{"at":57.01,"type":"level","speaker":"me","rms":0.0022}
+{"at":57.02,"type":"level","speaker":"them","rms":0.043}
+{"at":57.33,"type":"partial","speaker":"them","seg":9,"t0":55.17,"t1":57.18,"text":"jordan can we ship a"}
+{"at":57.51,"type":"level","speaker":"me","rms":0.0038}
+{"at":57.52,"type":"level","speaker":"them","rms":0.0444}
+{"at":57.89,"type":"partial","speaker":"them","seg":9,"t0":55.17,"t1":57.74,"text":"jordan can we ship a fix"}
+{"at":58.01,"type":"level","speaker":"me","rms":0.0037}
+{"at":58.02,"type":"level","speaker":"them","rms":0.0746}
+{"at":58.41,"type":"partial","speaker":"them","seg":9,"t0":55.17,"t1":58.26,"text":"jordan can we ship a fix without a"}
+{"at":58.51,"type":"level","speaker":"me","rms":0.0021}
+{"at":58.52,"type":"level","speaker":"them","rms":0.0631}
+{"at":58.91,"type":"partial","speaker":"them","seg":9,"t0":55.17,"t1":58.76,"text":"jordan can we ship a fix without a full"}
+{"at":59.01,"type":"level","speaker":"me","rms":0.0016}
+{"at":59.02,"type":"level","speaker":"them","rms":0.0462}
+{"at":59.44,"type":"partial","speaker":"them","seg":9,"t0":55.17,"t1":59.29,"text":"jordan can we ship a fix without a full app release"}
+{"at":59.51,"type":"level","speaker":"me","rms":0.0037}
+{"at":59.52,"type":"level","speaker":"them","rms":0.0662}
+{"at":59.93,"type":"partial","speaker":"them","seg":9,"t0":55.17,"t1":59.78,"text":"jordan can we ship a fix without a full app release or"}
+{"at":60.01,"type":"level","speaker":"me","rms":0.0027}
+{"at":60.02,"type":"level","speaker":"them","rms":0.0612}
+{"at":60.42,"type":"partial","speaker":"them","seg":9,"t0":55.17,"t1":60.27,"text":"jordan can we ship a fix without a full app release or does"}
+{"at":60.51,"type":"level","speaker":"me","rms":0.0026}
+{"at":60.52,"type":"level","speaker":"them","rms":0.0494}
+{"at":61,"type":"partial","speaker":"them","seg":9,"t0":55.17,"t1":60.85,"text":"jordan can we ship a fix without a full app release or does it need"}
+{"at":61.01,"type":"level","speaker":"me","rms":0.0019}
+{"at":61.02,"type":"level","speaker":"them","rms":0.0475}
+{"at":61.49,"type":"partial","speaker":"them","seg":9,"t0":55.17,"t1":61.34,"text":"jordan can we ship a fix without a full app release or does it need a"}
+{"at":61.51,"type":"level","speaker":"me","rms":0.004}
+{"at":61.52,"type":"level","speaker":"them","rms":0.0321}
+{"at":62.01,"type":"level","speaker":"me","rms":0.0022}
+{"at":62.02,"type":"level","speaker":"them","rms":0.0033}
+{"at":62.03,"type":"spk","speaker":"them","t0":55.12,"t1":61.93,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":62.09,"type":"final","speaker":"them","seg":9,"t0":55.17,"t1":61.83,"text":"Jordan, can we ship a fix without a full app release, or does it need a new build?"}
+{"at":62.51,"type":"level","speaker":"me","rms":0.0011}
+{"at":62.52,"type":"level","speaker":"them","rms":0.0038}
+{"at":63.01,"type":"level","speaker":"me","rms":0.0032}
+{"at":63.02,"type":"level","speaker":"them","rms":0.0032}
+{"at":63.51,"type":"level","speaker":"me","rms":0.0022}
+{"at":63.52,"type":"level","speaker":"them","rms":0.0012}
+{"at":64.01,"type":"level","speaker":"me","rms":0.0607}
+{"at":64.02,"type":"level","speaker":"them","rms":0.0023}
+{"at":64.51,"type":"level","speaker":"me","rms":0.0363}
+{"at":64.52,"type":"level","speaker":"them","rms":0.0025}
+{"at":64.65,"type":"partial","speaker":"me","seg":2,"t0":64,"t1":64.5,"text":"if"}
+{"at":65.01,"type":"level","speaker":"me","rms":0.0375}
+{"at":65.02,"type":"level","speaker":"them","rms":0.0018}
+{"at":65.23,"type":"partial","speaker":"me","seg":2,"t0":64,"t1":65.08,"text":"if it's"}
+{"at":65.51,"type":"level","speaker":"me","rms":0.0719}
+{"at":65.52,"type":"level","speaker":"them","rms":0.0038}
+{"at":65.78,"type":"partial","speaker":"me","seg":2,"t0":64,"t1":65.63,"text":"if it's in"}
+{"at":66.01,"type":"level","speaker":"me","rms":0.0449}
+{"at":66.02,"type":"level","speaker":"them","rms":0.0015}
+{"at":66.3,"type":"partial","speaker":"me","seg":2,"t0":64,"t1":66.15,"text":"if it's in the"}
+{"at":66.51,"type":"level","speaker":"me","rms":0.041}
+{"at":66.52,"type":"level","speaker":"them","rms":0.0012}
+{"at":66.78,"type":"partial","speaker":"me","seg":2,"t0":64,"t1":66.63,"text":"if it's in the javascript layer"}
+{"at":67.01,"type":"level","speaker":"me","rms":0.0657}
+{"at":67.02,"type":"level","speaker":"them","rms":0.0028}
+{"at":67.35,"type":"partial","speaker":"me","seg":2,"t0":64,"t1":67.2,"text":"if it's in the javascript layer we"}
+{"at":67.51,"type":"level","speaker":"me","rms":0.0637}
+{"at":67.52,"type":"level","speaker":"them","rms":0.002}
+{"at":67.85,"type":"partial","speaker":"me","seg":2,"t0":64,"t1":67.7,"text":"if it's in the javascript layer we can"}
+{"at":68.01,"type":"level","speaker":"me","rms":0.0576}
+{"at":68.02,"type":"level","speaker":"them","rms":0.0011}
+{"at":68.33,"type":"partial","speaker":"me","seg":2,"t0":64,"t1":68.18,"text":"if it's in the javascript layer we can push"}
+{"at":68.51,"type":"level","speaker":"me","rms":0.0542}
+{"at":68.52,"type":"level","speaker":"them","rms":0.0027}
+{"at":68.85,"type":"partial","speaker":"me","seg":2,"t0":64,"t1":68.7,"text":"if it's in the javascript layer we can push an"}
+{"at":69.01,"type":"level","speaker":"me","rms":0.0475}
+{"at":69.02,"type":"level","speaker":"them","rms":0.001}
+{"at":69.41,"type":"partial","speaker":"me","seg":2,"t0":64,"t1":69.26,"text":"if it's in the javascript layer we can push an over the"}
+{"at":69.51,"type":"level","speaker":"me","rms":0.0666}
+{"at":69.52,"type":"level","speaker":"them","rms":0.0022}
+{"at":69.92,"type":"partial","speaker":"me","seg":2,"t0":64,"t1":69.77,"text":"if it's in the javascript layer we can push an over the air"}
+{"at":70.01,"type":"level","speaker":"me","rms":0.0376}
+{"at":70.02,"type":"level","speaker":"them","rms":0.0021}
+{"at":70.37,"type":"partial","speaker":"me","seg":2,"t0":64,"t1":70.22,"text":"if it's in the javascript layer we can push an over the air update"}
+{"at":70.51,"type":"level","speaker":"me","rms":0.055}
+{"at":70.52,"type":"level","speaker":"them","rms":0.002}
+{"at":70.79,"type":"final","speaker":"me","seg":2,"t0":64,"t1":70.52,"text":"If it's in the JavaScript layer, we can push an over the air update today."}
+{"at":71.01,"type":"level","speaker":"me","rms":0.0015}
+{"at":71.02,"type":"level","speaker":"them","rms":0.002}
+{"at":71.51,"type":"level","speaker":"me","rms":0.0021}
+{"at":71.52,"type":"level","speaker":"them","rms":0.0032}
+{"at":72.01,"type":"level","speaker":"me","rms":0.0036}
+{"at":72.02,"type":"level","speaker":"them","rms":0.0633}
+{"at":72.17,"type":"partial","speaker":"them","seg":10,"t0":71.52,"t1":72.02,"text":"one"}
+{"at":72.51,"type":"level","speaker":"me","rms":0.0024}
+{"at":72.52,"type":"level","speaker":"them","rms":0.0456}
+{"at":72.77,"type":"partial","speaker":"them","seg":10,"t0":71.52,"t1":72.62,"text":"one thing"}
+{"at":73.01,"type":"level","speaker":"me","rms":0.0038}
+{"at":73.02,"type":"level","speaker":"them","rms":0.0357}
+{"at":73.2,"type":"spk","speaker":"them","t0":71.47,"t1":73.1,"spk":"S2","conf":0.9,"src":"diar"}
+{"at":73.34,"type":"final","speaker":"them","seg":10,"t0":71.52,"t1":73,"text":"One thing to watch."}
+{"at":73.51,"type":"level","speaker":"me","rms":0.0015}
+{"at":73.52,"type":"level","speaker":"them","rms":0.0683}
+{"at":73.95,"type":"partial","speaker":"them","seg":11,"t0":73.3,"t1":73.8,"text":"the"}
+{"at":74.01,"type":"level","speaker":"me","rms":0.0027}
+{"at":74.02,"type":"level","speaker":"them","rms":0.0643}
+{"at":74.49,"type":"partial","speaker":"them","seg":11,"t0":73.3,"t1":74.34,"text":"the cache"}
+{"at":74.51,"type":"level","speaker":"me","rms":0.001}
+{"at":74.52,"type":"level","speaker":"them","rms":0.0417}
+{"at":75.01,"type":"level","speaker":"me","rms":0.003}
+{"at":75.02,"type":"level","speaker":"them","rms":0.0454}
+{"at":75.08,"type":"partial","speaker":"them","seg":11,"t0":73.3,"t1":74.93,"text":"the cache is a"}
+{"at":75.51,"type":"level","speaker":"me","rms":0.0033}
+{"at":75.52,"type":"level","speaker":"them","rms":0.0606}
+{"at":75.64,"type":"partial","speaker":"them","seg":11,"t0":73.3,"t1":75.49,"text":"the cache is a native"}
+{"at":76.01,"type":"level","speaker":"me","rms":0.0034}
+{"at":76.02,"type":"level","speaker":"them","rms":0.0424}
+{"at":76.23,"type":"partial","speaker":"them","seg":11,"t0":73.3,"t1":76.08,"text":"the cache is a native module so"}
+{"at":76.51,"type":"level","speaker":"me","rms":0.0025}
+{"at":76.52,"type":"level","speaker":"them","rms":0.0467}
+{"at":76.72,"type":"partial","speaker":"them","seg":11,"t0":73.3,"t1":76.57,"text":"the cache is a native module so that"}
+{"at":77.01,"type":"level","speaker":"me","rms":0.0038}
+{"at":77.02,"type":"level","speaker":"them","rms":0.0705}
+{"at":77.2,"type":"partial","speaker":"them","seg":11,"t0":73.3,"t1":77.05,"text":"the cache is a native module so that part needs"}
+{"at":77.51,"type":"level","speaker":"me","rms":0.003}
+{"at":77.52,"type":"level","speaker":"them","rms":0.0768}
+{"at":77.73,"type":"partial","speaker":"them","seg":11,"t0":73.3,"t1":77.58,"text":"the cache is a native module so that part needs a"}
+{"at":78.01,"type":"level","speaker":"me","rms":0.0021}
+{"at":78.02,"type":"level","speaker":"them","rms":0.0612}
+{"at":78.24,"type":"partial","speaker":"them","seg":11,"t0":73.3,"t1":78.09,"text":"the cache is a native module so that part needs a new"}
+{"at":78.32,"type":"spk","speaker":"them","t0":73.25,"t1":78.22,"spk":"S2","conf":0.9,"src":"diar"}
+{"at":78.44,"type":"final","speaker":"them","seg":11,"t0":73.3,"t1":78.12,"text":"The cache is a native module, so that part needs a new build."}
+{"at":78.51,"type":"level","speaker":"me","rms":0.0023}
+{"at":78.52,"type":"level","speaker":"them","rms":0.0012}
+{"at":79.01,"type":"level","speaker":"me","rms":0.0015}
+{"at":79.02,"type":"level","speaker":"them","rms":0.0011}
+{"at":79.51,"type":"level","speaker":"me","rms":0.0022}
+{"at":79.52,"type":"level","speaker":"them","rms":0.0669}
+{"at":79.69,"type":"spk","speaker":"them","t0":79.07,"t1":79.59,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":79.88,"type":"final","speaker":"them","seg":12,"t0":79.12,"t1":79.49,"text":"Okay."}
+{"at":80.01,"type":"level","speaker":"me","rms":0.003}
+{"at":80.02,"type":"level","speaker":"them","rms":0.0455}
+{"at":80.44,"type":"partial","speaker":"them","seg":13,"t0":79.79,"t1":80.29,"text":"let's"}
+{"at":80.51,"type":"level","speaker":"me","rms":0.0038}
+{"at":80.52,"type":"level","speaker":"them","rms":0.0691}
+{"at":81.01,"type":"partial","speaker":"them","seg":13,"t0":79.79,"t1":80.86,"text":"let's do"}
+{"at":81.01,"type":"level","speaker":"me","rms":0.0034}
+{"at":81.02,"type":"level","speaker":"them","rms":0.0428}
+{"at":81.51,"type":"level","speaker":"me","rms":0.0021}
+{"at":81.52,"type":"level","speaker":"them","rms":0.0602}
+{"at":81.53,"type":"partial","speaker":"them","seg":13,"t0":79.79,"t1":81.38,"text":"let's do the quick"}
+{"at":82.01,"type":"level","speaker":"me","rms":0.0029}
+{"at":82.02,"type":"level","speaker":"them","rms":0.03}
+{"at":82.12,"type":"partial","speaker":"them","seg":13,"t0":79.79,"t1":81.97,"text":"let's do the quick mitigation"}
+{"at":82.51,"type":"level","speaker":"me","rms":0.0033}
+{"at":82.52,"type":"level","speaker":"them","rms":0.0509}
+{"at":82.63,"type":"partial","speaker":"them","seg":13,"t0":79.79,"t1":82.48,"text":"let's do the quick mitigation over the"}
+{"at":83.01,"type":"level","speaker":"me","rms":0.0018}
+{"at":83.02,"type":"level","speaker":"them","rms":0.0577}
+{"at":83.16,"type":"partial","speaker":"them","seg":13,"t0":79.79,"t1":83.01,"text":"let's do the quick mitigation over the air"}
+{"at":83.51,"type":"level","speaker":"me","rms":0.0019}
+{"at":83.52,"type":"level","speaker":"them","rms":0.0364}
+{"at":83.75,"type":"partial","speaker":"them","seg":13,"t0":79.79,"t1":83.6,"text":"let's do the quick mitigation over the air and the"}
+{"at":84.01,"type":"level","speaker":"me","rms":0.0011}
+{"at":84.02,"type":"level","speaker":"them","rms":0.046}
+{"at":84.27,"type":"partial","speaker":"them","seg":13,"t0":79.79,"t1":84.12,"text":"let's do the quick mitigation over the air and the real"}
+{"at":84.51,"type":"level","speaker":"me","rms":0.0023}
+{"at":84.52,"type":"level","speaker":"them","rms":0.049}
+{"at":84.77,"type":"partial","speaker":"them","seg":13,"t0":79.79,"t1":84.62,"text":"let's do the quick mitigation over the air and the real fix in"}
+{"at":85.01,"type":"level","speaker":"me","rms":0.0015}
+{"at":85.02,"type":"level","speaker":"them","rms":0.0352}
+{"at":85.17,"type":"spk","speaker":"them","t0":79.74,"t1":85.07,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":85.36,"type":"final","speaker":"them","seg":13,"t0":79.79,"t1":84.97,"text":"Let's do the quick mitigation over the air and the real fix in 4.2.1."}
+{"at":85.51,"type":"level","speaker":"me","rms":0.0025}
+{"at":85.52,"type":"level","speaker":"them","rms":0.0014}
+{"at":86.01,"type":"level","speaker":"me","rms":0.002}
+{"at":86.02,"type":"level","speaker":"them","rms":0.0022}
+{"at":86.51,"type":"level","speaker":"me","rms":0.0021}
+{"at":86.52,"type":"level","speaker":"them","rms":0.0022}
+{"at":87.01,"type":"level","speaker":"me","rms":0.0031}
+{"at":87.02,"type":"level","speaker":"them","rms":0.0506}
+{"at":87.51,"type":"level","speaker":"me","rms":0.0017}
+{"at":87.52,"type":"level","speaker":"them","rms":0.0662}
+{"at":87.62,"type":"partial","speaker":"them","seg":14,"t0":86.97,"t1":87.47,"text":"now"}
+{"at":88.01,"type":"level","speaker":"me","rms":0.0039}
+{"at":88.02,"type":"level","speaker":"them","rms":0.0685}
+{"at":88.2,"type":"partial","speaker":"them","seg":14,"t0":86.97,"t1":88.05,"text":"now offline"}
+{"at":88.28,"type":"spk","speaker":"them","t0":86.92,"t1":88.18,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":88.37,"type":"final","speaker":"them","seg":14,"t0":86.97,"t1":88.08,"text":"Now, offline mode."}
+{"at":88.51,"type":"level","speaker":"me","rms":0.0016}
+{"at":88.52,"type":"level","speaker":"them","rms":0.0573}
+{"at":89.01,"type":"level","speaker":"me","rms":0.0022}
+{"at":89.02,"type":"level","speaker":"them","rms":0.0724}
+{"at":89.03,"type":"partial","speaker":"them","seg":15,"t0":88.38,"t1":88.88,"text":"sales"}
+{"at":89.51,"type":"level","speaker":"me","rms":0.0029}
+{"at":89.52,"type":"level","speaker":"them","rms":0.0702}
+{"at":89.54,"type":"partial","speaker":"them","seg":15,"t0":88.38,"t1":89.39,"text":"sales keeps"}
+{"at":89.99,"type":"partial","speaker":"them","seg":15,"t0":88.38,"t1":89.84,"text":"sales keeps asking"}
+{"at":90.01,"type":"level","speaker":"me","rms":0.0011}
+{"at":90.02,"type":"level","speaker":"them","rms":0.0395}
+{"at":90.46,"type":"partial","speaker":"them","seg":15,"t0":88.38,"t1":90.31,"text":"sales keeps asking for it"}
+{"at":90.51,"type":"level","speaker":"me","rms":0.0012}
+{"at":90.52,"type":"level","speaker":"them","rms":0.0352}
+{"at":91.01,"type":"partial","speaker":"them","seg":15,"t0":88.38,"t1":90.86,"text":"sales keeps asking for it and"}
+{"at":91.01,"type":"level","speaker":"me","rms":0.0024}
+{"at":91.02,"type":"level","speaker":"them","rms":0.0619}
+{"at":91.51,"type":"level","speaker":"me","rms":0.0034}
+{"at":91.52,"type":"level","speaker":"them","rms":0.0692}
+{"at":91.59,"type":"partial","speaker":"them","seg":15,"t0":88.38,"t1":91.44,"text":"sales keeps asking for it and field teams"}
+{"at":92.01,"type":"level","speaker":"me","rms":0.0021}
+{"at":92.02,"type":"level","speaker":"them","rms":0.0552}
+{"at":92.07,"type":"partial","speaker":"them","seg":15,"t0":88.38,"t1":91.92,"text":"sales keeps asking for it and field teams lose"}
+{"at":92.51,"type":"level","speaker":"me","rms":0.0025}
+{"at":92.52,"type":"level","speaker":"them","rms":0.0606}
+{"at":92.6,"type":"partial","speaker":"them","seg":15,"t0":88.38,"t1":92.45,"text":"sales keeps asking for it and field teams lose signal"}
+{"at":93.01,"type":"level","speaker":"me","rms":0.0012}
+{"at":93.02,"type":"level","speaker":"them","rms":0.0398}
+{"at":93.1,"type":"partial","speaker":"them","seg":15,"t0":88.38,"t1":92.95,"text":"sales keeps asking for it and field teams lose signal all the"}
+{"at":93.4,"type":"spk","speaker":"them","t0":88.33,"t1":93.3,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":93.51,"type":"level","speaker":"me","rms":0.0012}
+{"at":93.52,"type":"level","speaker":"them","rms":0.0015}
+{"at":93.54,"type":"final","speaker":"them","seg":15,"t0":88.38,"t1":93.2,"text":"Sales keeps asking for it, and field teams lose signal all the time."}
+{"at":94.01,"type":"level","speaker":"me","rms":0.0033}
+{"at":94.02,"type":"level","speaker":"them","rms":0.0024}
+{"at":94.51,"type":"level","speaker":"me","rms":0.0034}
+{"at":94.52,"type":"level","speaker":"them","rms":0.003}
+{"at":95.01,"type":"level","speaker":"me","rms":0.0025}
+{"at":95.02,"type":"level","speaker":"them","rms":0.0424}
+{"at":95.51,"type":"level","speaker":"me","rms":0.0012}
+{"at":95.52,"type":"level","speaker":"them","rms":0.0683}
+{"at":95.65,"type":"partial","speaker":"them","seg":16,"t0":95,"t1":95.5,"text":"the"}
+{"at":96.01,"type":"level","speaker":"me","rms":0.0018}
+{"at":96.02,"type":"level","speaker":"them","rms":0.0475}
+{"at":96.2,"type":"partial","speaker":"them","seg":16,"t0":95,"t1":96.05,"text":"the sync"}
+{"at":96.51,"type":"level","speaker":"me","rms":0.0016}
+{"at":96.52,"type":"level","speaker":"them","rms":0.0538}
+{"at":96.78,"type":"partial","speaker":"them","seg":16,"t0":95,"t1":96.63,"text":"the sync api is"}
+{"at":97.01,"type":"level","speaker":"me","rms":0.0022}
+{"at":97.02,"type":"level","speaker":"them","rms":0.0631}
+{"at":97.37,"type":"partial","speaker":"them","seg":16,"t0":95,"t1":97.22,"text":"the sync api is ready"}
+{"at":97.51,"type":"level","speaker":"me","rms":0.0021}
+{"at":97.52,"type":"level","speaker":"them","rms":0.0504}
+{"at":97.86,"type":"partial","speaker":"them","seg":16,"t0":95,"t1":97.71,"text":"the sync api is ready on my"}
+{"at":98.01,"type":"level","speaker":"me","rms":0.0011}
+{"at":98.02,"type":"level","speaker":"them","rms":0.0305}
+{"at":98.16,"type":"spk","speaker":"them","t0":94.95,"t1":98.06,"spk":"S2","conf":0.9,"src":"diar"}
+{"at":98.23,"type":"final","speaker":"them","seg":16,"t0":95,"t1":97.96,"text":"The sync API is ready on my side."}
+{"at":98.51,"type":"level","speaker":"me","rms":0.0024}
+{"at":98.52,"type":"level","speaker":"them","rms":0.0395}
+{"at":98.91,"type":"partial","speaker":"them","seg":17,"t0":98.26,"t1":98.76,"text":"it"}
+{"at":99.01,"type":"level","speaker":"me","rms":0.0026}
+{"at":99.02,"type":"level","speaker":"them","rms":0.0561}
+{"at":99.49,"type":"partial","speaker":"them","seg":17,"t0":98.26,"t1":99.34,"text":"it takes"}
+{"at":99.51,"type":"level","speaker":"me","rms":0.0022}
+{"at":99.52,"type":"level","speaker":"them","rms":0.0653}
+{"at":99.99,"type":"partial","speaker":"them","seg":17,"t0":98.26,"t1":99.84,"text":"it takes batched writes"}
+{"at":100.01,"type":"level","speaker":"me","rms":0.0029}
+{"at":100.02,"type":"level","speaker":"them","rms":0.0498}
+{"at":100.48,"type":"partial","speaker":"them","seg":17,"t0":98.26,"t1":100.33,"text":"it takes batched writes and"}
+{"at":100.51,"type":"level","speaker":"me","rms":0.0035}
+{"at":100.52,"type":"level","speaker":"them","rms":0.0551}
+{"at":101.01,"type":"level","speaker":"me","rms":0.0014}
+{"at":101.02,"type":"level","speaker":"them","rms":0.0596}
+{"at":101.04,"type":"partial","speaker":"them","seg":17,"t0":98.26,"t1":100.89,"text":"it takes batched writes and returns conflicts"}
+{"at":101.5,"type":"partial","speaker":"them","seg":17,"t0":98.26,"t1":101.35,"text":"it takes batched writes and returns conflicts per"}
+{"at":101.51,"type":"level","speaker":"me","rms":0.0017}
+{"at":101.52,"type":"level","speaker":"them","rms":0.0583}
+{"at":101.8,"type":"spk","speaker":"them","t0":98.21,"t1":101.7,"spk":"S2","conf":0.9,"src":"diar"}
+{"at":101.9,"type":"final","speaker":"them","seg":17,"t0":98.26,"t1":101.6,"text":"It takes batched writes and returns conflicts per record."}
+{"at":102.01,"type":"level","speaker":"me","rms":0.0037}
+{"at":102.02,"type":"level","speaker":"them","rms":0.0026}
+{"at":102.51,"type":"level","speaker":"me","rms":0.0021}
+{"at":102.52,"type":"level","speaker":"them","rms":0.0029}
+{"at":103.01,"type":"level","speaker":"me","rms":0.0028}
+{"at":103.02,"type":"level","speaker":"them","rms":0.0022}
+{"at":103.51,"type":"level","speaker":"me","rms":0.0025}
+{"at":103.52,"type":"level","speaker":"them","rms":0.0028}
+{"at":104.01,"type":"level","speaker":"me","rms":0.0014}
+{"at":104.02,"type":"level","speaker":"them","rms":0.0727}
+{"at":104.51,"type":"level","speaker":"me","rms":0.0011}
+{"at":104.52,"type":"level","speaker":"them","rms":0.0734}
+{"at":104.65,"type":"partial","speaker":"them","seg":18,"t0":104,"t1":104.5,"text":"so"}
+{"at":105.01,"type":"level","speaker":"me","rms":0.0036}
+{"at":105.02,"type":"level","speaker":"them","rms":0.0497}
+{"at":105.14,"type":"partial","speaker":"them","seg":18,"t0":104,"t1":104.99,"text":"so jordan"}
+{"at":105.51,"type":"level","speaker":"me","rms":0.0031}
+{"at":105.52,"type":"level","speaker":"them","rms":0.0757}
+{"at":105.68,"type":"spk","speaker":"them","t0":103.95,"t1":105.58,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":105.8,"type":"final","speaker":"them","seg":18,"t0":104,"t1":105.48,"text":"So Jordan, honest question."}
+{"at":106.01,"type":"level","speaker":"me","rms":0.0024}
+{"at":106.02,"type":"level","speaker":"them","rms":0.0487}
+{"at":106.43,"type":"partial","speaker":"them","seg":19,"t0":105.78,"t1":106.28,"text":"how"}
+{"at":106.51,"type":"level","speaker":"me","rms":0.001}
+{"at":106.52,"type":"level","speaker":"them","rms":0.0339}
+{"at":106.96,"type":"partial","speaker":"them","seg":19,"t0":105.78,"t1":106.81,"text":"how long"}
+{"at":107.01,"type":"level","speaker":"me","rms":0.0023}
+{"at":107.02,"type":"level","speaker":"them","rms":0.0719}
+{"at":107.51,"type":"level","speaker":"me","rms":0.0029}
+{"at":107.52,"type":"level","speaker":"them","rms":0.0751}
+{"at":107.55,"type":"partial","speaker":"them","seg":19,"t0":105.78,"t1":107.4,"text":"how long would offline"}
+{"at":108.01,"type":"level","speaker":"me","rms":0.0038}
+{"at":108.02,"type":"level","speaker":"them","rms":0.076}
+{"at":108.07,"type":"partial","speaker":"them","seg":19,"t0":105.78,"t1":107.92,"text":"how long would offline mode"}
+{"at":108.51,"type":"level","speaker":"me","rms":0.0028}
+{"at":108.52,"type":"level","speaker":"them","rms":0.0778}
+{"at":108.67,"type":"partial","speaker":"them","seg":19,"t0":105.78,"t1":108.52,"text":"how long would offline mode take on"}
+{"at":109.01,"type":"level","speaker":"me","rms":0.0016}
+{"at":109.02,"type":"level","speaker":"them","rms":0.0774}
+{"at":109.13,"type":"partial","speaker":"them","seg":19,"t0":105.78,"t1":108.98,"text":"how long would offline mode take on the"}
+{"at":109.51,"type":"level","speaker":"me","rms":0.0014}
+{"at":109.52,"type":"level","speaker":"them","rms":0.0706}
+{"at":109.69,"type":"spk","speaker":"them","t0":105.73,"t1":109.59,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":109.83,"type":"final","speaker":"them","seg":19,"t0":105.78,"t1":109.49,"text":"How long would offline mode take on the app side?"}
+{"at":110.01,"type":"level","speaker":"me","rms":0.0034}
+{"at":110.02,"type":"level","speaker":"them","rms":0.0584}
+{"at":110.44,"type":"partial","speaker":"them","seg":20,"t0":109.79,"t1":110.29,"text":"a"}
+{"at":110.51,"type":"level","speaker":"me","rms":0.0036}
+{"at":110.52,"type":"level","speaker":"them","rms":0.0668}
+{"at":110.91,"type":"partial","speaker":"them","seg":20,"t0":109.79,"t1":110.76,"text":"a rough"}
+{"at":111.01,"type":"level","speaker":"me","rms":0.0016}
+{"at":111.02,"type":"level","speaker":"them","rms":0.049}
+{"at":111.45,"type":"partial","speaker":"them","seg":20,"t0":109.79,"t1":111.3,"text":"a rough estimate is"}
+{"at":111.51,"type":"level","speaker":"me","rms":0.0035}
+{"at":111.52,"type":"level","speaker":"them","rms":0.0627}
+{"at":111.84,"type":"spk","speaker":"them","t0":109.74,"t1":111.74,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":111.97,"type":"final","speaker":"them","seg":20,"t0":109.79,"t1":111.64,"text":"A rough estimate is fine."}
+{"at":112.01,"type":"level","speaker":"me","rms":0.0022}
+{"at":112.02,"type":"level","speaker":"them","rms":0.0038}
+{"at":112.51,"type":"level","speaker":"me","rms":0.0029}
+{"at":112.52,"type":"level","speaker":"them","rms":0.0014}
+{"at":113.01,"type":"level","speaker":"me","rms":0.0015}
+{"at":113.02,"type":"level","speaker":"them","rms":0.003}
+{"at":113.51,"type":"level","speaker":"me","rms":0.0024}
+{"at":113.52,"type":"level","speaker":"them","rms":0.0016}
+{"at":114.01,"type":"level","speaker":"me","rms":0.0034}
+{"at":114.02,"type":"level","speaker":"them","rms":0.0019}
+{"at":114.51,"type":"level","speaker":"me","rms":0.0013}
+{"at":114.52,"type":"level","speaker":"them","rms":0.0034}
+{"at":115.01,"type":"level","speaker":"me","rms":0.0031}
+{"at":115.02,"type":"level","speaker":"them","rms":0.0013}
+{"at":115.51,"type":"level","speaker":"me","rms":0.0468}
+{"at":115.52,"type":"level","speaker":"them","rms":0.0019}
+{"at":116.01,"type":"level","speaker":"me","rms":0.0747}
+{"at":116.02,"type":"level","speaker":"them","rms":0.0018}
+{"at":116.15,"type":"partial","speaker":"me","seg":3,"t0":115.5,"t1":116,"text":"um"}
+{"at":116.51,"type":"level","speaker":"me","rms":0.0453}
+{"at":116.52,"type":"level","speaker":"them","rms":0.0013}
+{"at":116.61,"type":"partial","speaker":"me","seg":3,"t0":115.5,"t1":116.46,"text":"um let"}
+{"at":117.01,"type":"level","speaker":"me","rms":0.0349}
+{"at":117.02,"type":"level","speaker":"them","rms":0.0015}
+{"at":117.19,"type":"partial","speaker":"me","seg":3,"t0":115.5,"t1":117.04,"text":"um let me"}
+{"at":117.51,"type":"level","speaker":"me","rms":0.003}
+{"at":117.52,"type":"level","speaker":"them","rms":0.0032}
+{"at":117.55,"type":"final","speaker":"me","seg":3,"t0":115.5,"t1":117.24,"text":"Um, let me think."}
+{"at":118.01,"type":"level","speaker":"me","rms":0.0022}
+{"at":118.02,"type":"level","speaker":"them","rms":0.0028}
+{"at":118.51,"type":"level","speaker":"me","rms":0.0036}
+{"at":118.52,"type":"level","speaker":"them","rms":0.0025}
+{"at":119.01,"type":"level","speaker":"me","rms":0.0034}
+{"at":119.02,"type":"level","speaker":"them","rms":0.0014}
+{"at":119.51,"type":"level","speaker":"me","rms":0.0012}
+{"at":119.52,"type":"level","speaker":"them","rms":0.0012}
+{"at":120.01,"type":"level","speaker":"me","rms":0.0461}
+{"at":120.02,"type":"level","speaker":"them","rms":0.0011}
+{"at":120.51,"type":"level","speaker":"me","rms":0.0764}
+{"at":120.52,"type":"level","speaker":"them","rms":0.0037}
+{"at":120.65,"type":"partial","speaker":"me","seg":4,"t0":120,"t1":120.5,"text":"for"}
+{"at":121.01,"type":"level","speaker":"me","rms":0.0402}
+{"at":121.02,"type":"level","speaker":"them","rms":0.0018}
+{"at":121.22,"type":"partial","speaker":"me","seg":4,"t0":120,"t1":121.07,"text":"for reads"}
+{"at":121.51,"type":"level","speaker":"me","rms":0.0472}
+{"at":121.52,"type":"level","speaker":"them","rms":0.0034}
+{"at":121.79,"type":"partial","speaker":"me","seg":4,"t0":120,"t1":121.64,"text":"for reads maybe"}
+{"at":122.01,"type":"level","speaker":"me","rms":0.0744}
+{"at":122.02,"type":"level","speaker":"them","rms":0.0029}
+{"at":122.26,"type":"partial","speaker":"me","seg":4,"t0":120,"t1":122.11,"text":"for reads maybe two"}
+{"at":122.47,"type":"final","speaker":"me","seg":4,"t0":120,"t1":122.17,"text":"For reads, maybe two weeks."}
+{"at":122.51,"type":"level","speaker":"me","rms":0.0342}
+{"at":122.52,"type":"level","speaker":"them","rms":0.0022}
+{"at":123.01,"type":"level","speaker":"me","rms":0.068}
+{"at":123.02,"type":"level","speaker":"them","rms":0.0026}
+{"at":123.12,"type":"partial","speaker":"me","seg":5,"t0":122.47,"t1":122.97,"text":"writes"}
+{"at":123.51,"type":"level","speaker":"me","rms":0.0402}
+{"at":123.52,"type":"level","speaker":"them","rms":0.0016}
+{"at":123.59,"type":"partial","speaker":"me","seg":5,"t0":122.47,"t1":123.44,"text":"writes with"}
+{"at":124.01,"type":"level","speaker":"me","rms":0.0769}
+{"at":124.02,"type":"level","speaker":"them","rms":0.0034}
+{"at":124.07,"type":"partial","speaker":"me","seg":5,"t0":122.47,"t1":123.92,"text":"writes with conflict"}
+{"at":124.51,"type":"level","speaker":"me","rms":0.0731}
+{"at":124.52,"type":"level","speaker":"them","rms":0.0036}
+{"at":124.53,"type":"partial","speaker":"me","seg":5,"t0":122.47,"t1":124.38,"text":"writes with conflict handling"}
+{"at":125.01,"type":"level","speaker":"me","rms":0.0754}
+{"at":125.02,"type":"level","speaker":"them","rms":0.0015}
+{"at":125.1,"type":"partial","speaker":"me","seg":5,"t0":122.47,"t1":124.95,"text":"writes with conflict handling are"}
+{"at":125.51,"type":"level","speaker":"me","rms":0.0445}
+{"at":125.52,"type":"level","speaker":"them","rms":0.0032}
+{"at":125.66,"type":"partial","speaker":"me","seg":5,"t0":122.47,"t1":125.51,"text":"writes with conflict handling are the"}
+{"at":126.01,"type":"level","speaker":"me","rms":0.048}
+{"at":126.02,"type":"level","speaker":"them","rms":0.0011}
+{"at":126.2,"type":"partial","speaker":"me","seg":5,"t0":122.47,"t1":126.05,"text":"writes with conflict handling are the hard part"}
+{"at":126.51,"type":"level","speaker":"me","rms":0.0718}
+{"at":126.52,"type":"level","speaker":"them","rms":0.0034}
+{"at":126.65,"type":"partial","speaker":"me","seg":5,"t0":122.47,"t1":126.5,"text":"writes with conflict handling are the hard part so"}
+{"at":127.01,"type":"level","speaker":"me","rms":0.0605}
+{"at":127.02,"type":"level","speaker":"them","rms":0.0025}
+{"at":127.16,"type":"partial","speaker":"me","seg":5,"t0":122.47,"t1":127.01,"text":"writes with conflict handling are the hard part so probably"}
+{"at":127.51,"type":"level","speaker":"me","rms":0.0682}
+{"at":127.52,"type":"level","speaker":"them","rms":0.0031}
+{"at":127.73,"type":"partial","speaker":"me","seg":5,"t0":122.47,"t1":127.58,"text":"writes with conflict handling are the hard part so probably four"}
+{"at":128.01,"type":"level","speaker":"me","rms":0.0718}
+{"at":128.02,"type":"level","speaker":"them","rms":0.0031}
+{"at":128.25,"type":"partial","speaker":"me","seg":5,"t0":122.47,"t1":128.1,"text":"writes with conflict handling are the hard part so probably four to"}
+{"at":128.51,"type":"level","speaker":"me","rms":0.0423}
+{"at":128.52,"type":"level","speaker":"them","rms":0.0012}
+{"at":128.73,"type":"partial","speaker":"me","seg":5,"t0":122.47,"t1":128.58,"text":"writes with conflict handling are the hard part so probably four to five weeks"}
+{"at":129.01,"type":"level","speaker":"me","rms":0.039}
+{"at":129.02,"type":"level","speaker":"them","rms":0.0032}
+{"at":129.27,"type":"final","speaker":"me","seg":5,"t0":122.47,"t1":129,"text":"Writes with conflict handling are the hard part, so probably four to five weeks total."}
+{"at":129.51,"type":"level","speaker":"me","rms":0.0037}
+{"at":129.52,"type":"level","speaker":"them","rms":0.0021}
+{"at":130.01,"type":"level","speaker":"me","rms":0.0014}
+{"at":130.02,"type":"level","speaker":"them","rms":0.0037}
+{"at":130.51,"type":"level","speaker":"me","rms":0.0025}
+{"at":130.52,"type":"level","speaker":"them","rms":0.0015}
+{"at":131.01,"type":"level","speaker":"me","rms":0.0028}
+{"at":131.02,"type":"level","speaker":"them","rms":0.0555}
+{"at":131.51,"type":"level","speaker":"me","rms":0.0031}
+{"at":131.52,"type":"level","speaker":"them","rms":0.0445}
+{"at":131.65,"type":"partial","speaker":"them","seg":21,"t0":131,"t1":131.5,"text":"jordan"}
+{"at":132.01,"type":"level","speaker":"me","rms":0.0023}
+{"at":132.02,"type":"level","speaker":"them","rms":0.0521}
+{"at":132.19,"type":"partial","speaker":"them","seg":21,"t0":131,"t1":132.04,"text":"jordan how"}
+{"at":132.51,"type":"level","speaker":"me","rms":0.0016}
+{"at":132.52,"type":"level","speaker":"them","rms":0.0301}
+{"at":132.73,"type":"partial","speaker":"them","seg":21,"t0":131,"t1":132.58,"text":"jordan how would you"}
+{"at":133.01,"type":"level","speaker":"me","rms":0.0033}
+{"at":133.02,"type":"level","speaker":"them","rms":0.0649}
+{"at":133.22,"type":"partial","speaker":"them","seg":21,"t0":131,"t1":133.07,"text":"jordan how would you handle"}
+{"at":133.42,"type":"spk","speaker":"them","t0":130.95,"t1":133.32,"spk":"S2","conf":0.9,"src":"diar"}
+{"at":133.49,"type":"final","speaker":"them","seg":21,"t0":131,"t1":133.22,"text":"Jordan, how would you handle conflicts?"}
+{"at":133.51,"type":"level","speaker":"me","rms":0.0012}
+{"at":133.52,"type":"level","speaker":"them","rms":0.0019}
+{"at":134.01,"type":"level","speaker":"me","rms":0.001}
+{"at":134.02,"type":"level","speaker":"them","rms":0.0483}
+{"at":134.17,"type":"partial","speaker":"them","seg":22,"t0":133.52,"t1":134.02,"text":"last"}
+{"at":134.51,"type":"level","speaker":"me","rms":0.0015}
+{"at":134.52,"type":"level","speaker":"them","rms":0.0321}
+{"at":134.75,"type":"partial","speaker":"them","seg":22,"t0":133.52,"t1":134.6,"text":"last write"}
+{"at":135.01,"type":"level","speaker":"me","rms":0.0034}
+{"at":135.02,"type":"level","speaker":"them","rms":0.0412}
+{"at":135.22,"type":"partial","speaker":"them","seg":22,"t0":133.52,"t1":135.07,"text":"last write wins or"}
+{"at":135.51,"type":"level","speaker":"me","rms":0.0038}
+{"at":135.52,"type":"level","speaker":"them","rms":0.0386}
+{"at":135.82,"type":"partial","speaker":"them","seg":22,"t0":133.52,"t1":135.67,"text":"last write wins or something"}
+{"at":135.94,"type":"spk","speaker":"them","t0":133.47,"t1":135.84,"spk":"S2","conf":0.9,"src":"diar"}
+{"at":136.01,"type":"level","speaker":"me","rms":0.0032}
+{"at":136.02,"type":"level","speaker":"them","rms":0.0021}
+{"at":136.03,"type":"final","speaker":"them","seg":22,"t0":133.52,"t1":135.74,"text":"Last write wins, or something smarter?"}
+{"at":136.51,"type":"level","speaker":"me","rms":0.0025}
+{"at":136.52,"type":"level","speaker":"them","rms":0.0035}
+{"at":137.01,"type":"level","speaker":"me","rms":0.0027}
+{"at":137.02,"type":"level","speaker":"them","rms":0.0019}
+{"at":137.51,"type":"level","speaker":"me","rms":0.0021}
+{"at":137.52,"type":"level","speaker":"them","rms":0.0033}
+{"at":138.01,"type":"level","speaker":"me","rms":0.0037}
+{"at":138.02,"type":"level","speaker":"them","rms":0.0012}
+{"at":138.51,"type":"level","speaker":"me","rms":0.0039}
+{"at":138.52,"type":"level","speaker":"them","rms":0.0013}
+{"at":139.01,"type":"level","speaker":"me","rms":0.0039}
+{"at":139.02,"type":"level","speaker":"them","rms":0.0028}
+{"at":139.51,"type":"level","speaker":"me","rms":0.0031}
+{"at":139.52,"type":"level","speaker":"them","rms":0.0032}
+{"at":140.01,"type":"level","speaker":"me","rms":0.0024}
+{"at":140.02,"type":"level","speaker":"them","rms":0.0029}
+{"at":140.51,"type":"level","speaker":"me","rms":0.0719}
+{"at":140.52,"type":"level","speaker":"them","rms":0.0016}
+{"at":141.01,"type":"level","speaker":"me","rms":0.0611}
+{"at":141.02,"type":"level","speaker":"them","rms":0.0016}
+{"at":141.15,"type":"partial","speaker":"me","seg":6,"t0":140.5,"t1":141,"text":"i'd"}
+{"at":141.51,"type":"level","speaker":"me","rms":0.0658}
+{"at":141.52,"type":"level","speaker":"them","rms":0.0028}
+{"at":141.61,"type":"partial","speaker":"me","seg":6,"t0":140.5,"t1":141.46,"text":"i'd start"}
+{"at":142.01,"type":"level","speaker":"me","rms":0.0659}
+{"at":142.02,"type":"level","speaker":"them","rms":0.0022}
+{"at":142.17,"type":"partial","speaker":"me","seg":6,"t0":140.5,"t1":142.02,"text":"i'd start with"}
+{"at":142.51,"type":"level","speaker":"me","rms":0.0425}
+{"at":142.52,"type":"level","speaker":"them","rms":0.0012}
+{"at":142.68,"type":"partial","speaker":"me","seg":6,"t0":140.5,"t1":142.53,"text":"i'd start with last"}
+{"at":143.01,"type":"level","speaker":"me","rms":0.0518}
+{"at":143.02,"type":"level","speaker":"them","rms":0.0031}
+{"at":143.23,"type":"partial","speaker":"me","seg":6,"t0":140.5,"t1":143.08,"text":"i'd start with last write"}
+{"at":143.51,"type":"level","speaker":"me","rms":0.0494}
+{"at":143.52,"type":"level","speaker":"them","rms":0.0014}
+{"at":143.69,"type":"partial","speaker":"me","seg":6,"t0":140.5,"t1":143.54,"text":"i'd start with last write wins"}
+{"at":144.01,"type":"level","speaker":"me","rms":0.0695}
+{"at":144.02,"type":"level","speaker":"them","rms":0.0032}
+{"at":144.15,"type":"partial","speaker":"me","seg":6,"t0":140.5,"t1":144,"text":"i'd start with last write wins per field"}
+{"at":144.51,"type":"level","speaker":"me","rms":0.0567}
+{"at":144.52,"type":"level","speaker":"them","rms":0.004}
+{"at":144.6,"type":"partial","speaker":"me","seg":6,"t0":140.5,"t1":144.45,"text":"i'd start with last write wins per field and"}
+{"at":145.01,"type":"level","speaker":"me","rms":0.0754}
+{"at":145.02,"type":"level","speaker":"them","rms":0.0035}
+{"at":145.07,"type":"partial","speaker":"me","seg":6,"t0":140.5,"t1":144.92,"text":"i'd start with last write wins per field and show"}
+{"at":145.51,"type":"level","speaker":"me","rms":0.0545}
+{"at":145.52,"type":"level","speaker":"them","rms":0.0024}
+{"at":145.59,"type":"partial","speaker":"me","seg":6,"t0":140.5,"t1":145.44,"text":"i'd start with last write wins per field and show a"}
+{"at":146.01,"type":"level","speaker":"me","rms":0.0411}
+{"at":146.02,"type":"level","speaker":"them","rms":0.0025}
+{"at":146.05,"type":"partial","speaker":"me","seg":6,"t0":140.5,"t1":145.9,"text":"i'd start with last write wins per field and show a banner"}
+{"at":146.51,"type":"level","speaker":"me","rms":0.0474}
+{"at":146.52,"type":"level","speaker":"them","rms":0.0033}
+{"at":146.65,"type":"partial","speaker":"me","seg":6,"t0":140.5,"t1":146.5,"text":"i'd start with last write wins per field and show a banner when"}
+{"at":147.01,"type":"level","speaker":"me","rms":0.0575}
+{"at":147.02,"type":"level","speaker":"them","rms":0.0017}
+{"at":147.14,"type":"partial","speaker":"me","seg":6,"t0":140.5,"t1":146.99,"text":"i'd start with last write wins per field and show a banner when we"}
+{"at":147.51,"type":"level","speaker":"me","rms":0.0753}
+{"at":147.52,"type":"level","speaker":"them","rms":0.0026}
+{"at":147.62,"type":"partial","speaker":"me","seg":6,"t0":140.5,"t1":147.47,"text":"i'd start with last write wins per field and show a banner when we drop someone's"}
+{"at":148.01,"type":"level","speaker":"me","rms":0.0026}
+{"at":148.02,"type":"level","speaker":"them","rms":0.0023}
+{"at":148.19,"type":"final","speaker":"me","seg":6,"t0":140.5,"t1":147.89,"text":"I'd start with last write wins per field, and show a banner when we drop someone's change."}
+{"at":148.51,"type":"level","speaker":"me","rms":0.0024}
+{"at":148.52,"type":"level","speaker":"them","rms":0.0032}
+{"at":149.01,"type":"level","speaker":"me","rms":0.004}
+{"at":149.02,"type":"level","speaker":"them","rms":0.0018}
+{"at":149.51,"type":"level","speaker":"me","rms":0.0034}
+{"at":149.52,"type":"level","speaker":"them","rms":0.0422}
+{"at":150.01,"type":"level","speaker":"me","rms":0.0029}
+{"at":150.02,"type":"level","speaker":"them","rms":0.0653}
+{"at":150.15,"type":"partial","speaker":"them","seg":23,"t0":149.5,"t1":150,"text":"i"}
+{"at":150.51,"type":"level","speaker":"me","rms":0.0036}
+{"at":150.52,"type":"level","speaker":"them","rms":0.0522}
+{"at":150.67,"type":"partial","speaker":"them","seg":23,"t0":149.5,"t1":150.52,"text":"i like"}
+{"at":150.81,"type":"spk","speaker":"them","t0":149.45,"t1":150.71,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":151.01,"type":"final","speaker":"them","seg":23,"t0":149.5,"t1":150.61,"text":"I like that."}
+{"at":151.01,"type":"level","speaker":"me","rms":0.0022}
+{"at":151.02,"type":"level","speaker":"them","rms":0.0405}
+{"at":151.51,"type":"level","speaker":"me","rms":0.0025}
+{"at":151.52,"type":"level","speaker":"them","rms":0.0778}
+{"at":151.56,"type":"partial","speaker":"them","seg":24,"t0":150.91,"t1":151.41,"text":"would"}
+{"at":152.01,"type":"level","speaker":"me","rms":0.0017}
+{"at":152.02,"type":"level","speaker":"them","rms":0.0428}
+{"at":152.12,"type":"partial","speaker":"them","seg":24,"t0":150.91,"t1":151.97,"text":"would you"}
+{"at":152.51,"type":"level","speaker":"me","rms":0.0035}
+{"at":152.52,"type":"level","speaker":"them","rms":0.0666}
+{"at":152.66,"type":"partial","speaker":"them","seg":24,"t0":150.91,"t1":152.51,"text":"would you be okay"}
+{"at":153.01,"type":"level","speaker":"me","rms":0.0015}
+{"at":153.02,"type":"level","speaker":"them","rms":0.0448}
+{"at":153.13,"type":"partial","speaker":"them","seg":24,"t0":150.91,"t1":152.98,"text":"would you be okay shipping"}
+{"at":153.51,"type":"level","speaker":"me","rms":0.0023}
+{"at":153.52,"type":"level","speaker":"them","rms":0.0607}
+{"at":153.62,"type":"partial","speaker":"them","seg":24,"t0":150.91,"t1":153.47,"text":"would you be okay shipping read"}
+{"at":154.01,"type":"level","speaker":"me","rms":0.004}
+{"at":154.02,"type":"level","speaker":"them","rms":0.0336}
+{"at":154.19,"type":"partial","speaker":"them","seg":24,"t0":150.91,"t1":154.04,"text":"would you be okay shipping read only offline"}
+{"at":154.51,"type":"level","speaker":"me","rms":0.0039}
+{"at":154.52,"type":"level","speaker":"them","rms":0.0526}
+{"at":154.75,"type":"partial","speaker":"them","seg":24,"t0":150.91,"t1":154.6,"text":"would you be okay shipping read only offline first"}
+{"at":155.01,"type":"level","speaker":"me","rms":0.0022}
+{"at":155.02,"type":"level","speaker":"them","rms":0.0505}
+{"at":155.28,"type":"partial","speaker":"them","seg":24,"t0":150.91,"t1":155.13,"text":"would you be okay shipping read only offline first behind a"}
+{"at":155.51,"type":"level","speaker":"me","rms":0.0019}
+{"at":155.52,"type":"level","speaker":"them","rms":0.0445}
+{"at":155.74,"type":"partial","speaker":"them","seg":24,"t0":150.91,"t1":155.59,"text":"would you be okay shipping read only offline first behind a feature"}
+{"at":155.93,"type":"spk","speaker":"them","t0":150.86,"t1":155.83,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":156.01,"type":"level","speaker":"me","rms":0.0036}
+{"at":156.02,"type":"level","speaker":"them","rms":0.0023}
+{"at":156.09,"type":"final","speaker":"them","seg":24,"t0":150.91,"t1":155.73,"text":"Would you be okay shipping read only offline first, behind a feature flag?"}
+{"at":156.51,"type":"level","speaker":"me","rms":0.0027}
+{"at":156.52,"type":"level","speaker":"them","rms":0.0011}
+{"at":157.01,"type":"level","speaker":"me","rms":0.0025}
+{"at":157.02,"type":"level","speaker":"them","rms":0.0033}
+{"at":157.51,"type":"level","speaker":"me","rms":0.0037}
+{"at":157.52,"type":"level","speaker":"them","rms":0.0031}
+{"at":158.01,"type":"level","speaker":"me","rms":0.0023}
+{"at":158.02,"type":"level","speaker":"them","rms":0.0014}
+{"at":158.51,"type":"level","speaker":"me","rms":0.0024}
+{"at":158.52,"type":"level","speaker":"them","rms":0.0033}
+{"at":159.01,"type":"level","speaker":"me","rms":0.0745}
+{"at":159.02,"type":"level","speaker":"them","rms":0.0013}
+{"at":159.51,"type":"level","speaker":"me","rms":0.0623}
+{"at":159.52,"type":"level","speaker":"them","rms":0.0014}
+{"at":159.65,"type":"partial","speaker":"me","seg":7,"t0":159,"t1":159.5,"text":"yes"}
+{"at":160.01,"type":"level","speaker":"me","rms":0.0499}
+{"at":160.02,"type":"level","speaker":"them","rms":0.002}
+{"at":160.11,"type":"partial","speaker":"me","seg":7,"t0":159,"t1":159.96,"text":"yes that"}
+{"at":160.51,"type":"level","speaker":"me","rms":0.0036}
+{"at":160.52,"type":"level","speaker":"them","rms":0.0024}
+{"at":160.6,"type":"final","speaker":"me","seg":7,"t0":159,"t1":160.3,"text":"Yes, that works."}
+{"at":161.01,"type":"level","speaker":"me","rms":0.0598}
+{"at":161.02,"type":"level","speaker":"them","rms":0.0032}
+{"at":161.25,"type":"partial","speaker":"me","seg":8,"t0":160.6,"t1":161.1,"text":"reads"}
+{"at":161.51,"type":"level","speaker":"me","rms":0.0379}
+{"at":161.52,"type":"level","speaker":"them","rms":0.0013}
+{"at":161.74,"type":"partial","speaker":"me","seg":8,"t0":160.6,"t1":161.59,"text":"reads first"}
+{"at":162.01,"type":"level","speaker":"me","rms":0.0566}
+{"at":162.02,"type":"level","speaker":"them","rms":0.0039}
+{"at":162.23,"type":"partial","speaker":"me","seg":8,"t0":160.6,"t1":162.08,"text":"reads first writes"}
+{"at":162.51,"type":"level","speaker":"me","rms":0.0443}
+{"at":162.52,"type":"level","speaker":"them","rms":0.0019}
+{"at":162.77,"type":"partial","speaker":"me","seg":8,"t0":160.6,"t1":162.62,"text":"reads first writes in"}
+{"at":163.01,"type":"level","speaker":"me","rms":0.0469}
+{"at":163.02,"type":"level","speaker":"them","rms":0.0031}
+{"at":163.31,"type":"partial","speaker":"me","seg":8,"t0":160.6,"t1":163.16,"text":"reads first writes in the"}
+{"at":163.51,"type":"level","speaker":"me","rms":0.0619}
+{"at":163.52,"type":"level","speaker":"them","rms":0.0031}
+{"at":163.98,"type":"final","speaker":"me","seg":8,"t0":160.6,"t1":163.65,"text":"Reads first, writes in the release after."}
+{"at":164.01,"type":"level","speaker":"me","rms":0.0023}
+{"at":164.02,"type":"level","speaker":"them","rms":0.0014}
+{"at":164.51,"type":"level","speaker":"me","rms":0.0014}
+{"at":164.52,"type":"level","speaker":"them","rms":0.0015}
+{"at":165.01,"type":"level","speaker":"me","rms":0.0015}
+{"at":165.02,"type":"level","speaker":"them","rms":0.0481}
+{"at":165.51,"type":"level","speaker":"me","rms":0.0027}
+{"at":165.52,"type":"level","speaker":"them","rms":0.0012}
+{"at":165.57,"type":"spk","speaker":"them","t0":164.95,"t1":165.47,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":165.75,"type":"final","speaker":"them","seg":25,"t0":165,"t1":165.37,"text":"Great."}
+{"at":166.01,"type":"level","speaker":"me","rms":0.001}
+{"at":166.02,"type":"level","speaker":"them","rms":0.0332}
+{"at":166.32,"type":"partial","speaker":"them","seg":26,"t0":165.67,"t1":166.17,"text":"so"}
+{"at":166.51,"type":"level","speaker":"me","rms":0.0015}
+{"at":166.52,"type":"level","speaker":"them","rms":0.074}
+{"at":166.85,"type":"partial","speaker":"them","seg":26,"t0":165.67,"t1":166.7,"text":"so diego"}
+{"at":167.01,"type":"level","speaker":"me","rms":0.0016}
+{"at":167.02,"type":"level","speaker":"them","rms":0.0733}
+{"at":167.32,"type":"partial","speaker":"them","seg":26,"t0":165.67,"t1":167.17,"text":"so diego owns the"}
+{"at":167.51,"type":"level","speaker":"me","rms":0.001}
+{"at":167.52,"type":"level","speaker":"them","rms":0.0479}
+{"at":167.86,"type":"partial","speaker":"them","seg":26,"t0":165.67,"t1":167.71,"text":"so diego owns the image"}
+{"at":168.01,"type":"level","speaker":"me","rms":0.0011}
+{"at":168.02,"type":"level","speaker":"them","rms":0.0364}
+{"at":168.39,"type":"partial","speaker":"them","seg":26,"t0":165.67,"t1":168.24,"text":"so diego owns the image cache"}
+{"at":168.51,"type":"level","speaker":"me","rms":0.0017}
+{"at":168.52,"type":"level","speaker":"them","rms":0.0666}
+{"at":168.92,"type":"partial","speaker":"them","seg":26,"t0":165.67,"t1":168.77,"text":"so diego owns the image cache fix for"}
+{"at":169.01,"type":"level","speaker":"me","rms":0.004}
+{"at":169.02,"type":"level","speaker":"them","rms":0.0586}
+{"at":169.49,"type":"partial","speaker":"them","seg":26,"t0":165.67,"t1":169.34,"text":"so diego owns the image cache fix for 421"}
+{"at":169.51,"type":"level","speaker":"me","rms":0.0014}
+{"at":169.52,"type":"level","speaker":"them","rms":0.0636}
+{"at":170.01,"type":"level","speaker":"me","rms":0.0026}
+{"at":170.02,"type":"level","speaker":"them","rms":0.0684}
+{"at":170.08,"type":"partial","speaker":"them","seg":26,"t0":165.67,"t1":169.93,"text":"so diego owns the image cache fix for 421 and jordan"}
+{"at":170.51,"type":"level","speaker":"me","rms":0.004}
+{"at":170.52,"type":"level","speaker":"them","rms":0.0469}
+{"at":170.63,"type":"partial","speaker":"them","seg":26,"t0":165.67,"t1":170.48,"text":"so diego owns the image cache fix for 421 and jordan sends"}
+{"at":171.01,"type":"level","speaker":"me","rms":0.0024}
+{"at":171.02,"type":"level","speaker":"them","rms":0.0654}
+{"at":171.18,"type":"partial","speaker":"them","seg":26,"t0":165.67,"t1":171.03,"text":"so diego owns the image cache fix for 421 and jordan sends the over"}
+{"at":171.51,"type":"level","speaker":"me","rms":0.0036}
+{"at":171.52,"type":"level","speaker":"them","rms":0.07}
+{"at":171.76,"type":"partial","speaker":"them","seg":26,"t0":165.67,"t1":171.61,"text":"so diego owns the image cache fix for 421 and jordan sends the over the air"}
+{"at":172.01,"type":"level","speaker":"me","rms":0.0014}
+{"at":172.02,"type":"level","speaker":"them","rms":0.0623}
+{"at":172.26,"type":"partial","speaker":"them","seg":26,"t0":165.67,"t1":172.11,"text":"so diego owns the image cache fix for 421 and jordan sends the over the air mitigation"}
+{"at":172.51,"type":"level","speaker":"me","rms":0.0033}
+{"at":172.52,"type":"level","speaker":"them","rms":0.0706}
+{"at":172.85,"type":"partial","speaker":"them","seg":26,"t0":165.67,"t1":172.7,"text":"so diego owns the image cache fix for 421 and jordan sends the over the air mitigation today"}
+{"at":173.01,"type":"level","speaker":"me","rms":0.0033}
+{"at":173.02,"type":"level","speaker":"them","rms":0.069}
+{"at":173.37,"type":"partial","speaker":"them","seg":26,"t0":165.67,"t1":173.22,"text":"so diego owns the image cache fix for 421 and jordan sends the over the air mitigation today and writes"}
+{"at":173.51,"type":"level","speaker":"me","rms":0.0022}
+{"at":173.52,"type":"level","speaker":"them","rms":0.0762}
+{"at":173.95,"type":"partial","speaker":"them","seg":26,"t0":165.67,"t1":173.8,"text":"so diego owns the image cache fix for 421 and jordan sends the over the air mitigation today and writes up"}
+{"at":174.01,"type":"level","speaker":"me","rms":0.003}
+{"at":174.02,"type":"level","speaker":"them","rms":0.0618}
+{"at":174.51,"type":"level","speaker":"me","rms":0.0038}
+{"at":174.52,"type":"level","speaker":"them","rms":0.0567}
+{"at":174.55,"type":"partial","speaker":"them","seg":26,"t0":165.67,"t1":174.4,"text":"so diego owns the image cache fix for 421 and jordan sends the over the air mitigation today and writes up the offline"}
+{"at":175.01,"type":"level","speaker":"me","rms":0.0036}
+{"at":175.02,"type":"level","speaker":"them","rms":0.0352}
+{"at":175.14,"type":"partial","speaker":"them","seg":26,"t0":165.67,"t1":174.99,"text":"so diego owns the image cache fix for 421 and jordan sends the over the air mitigation today and writes up the offline plan by"}
+{"at":175.5,"type":"spk","speaker":"them","t0":165.62,"t1":175.4,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":175.51,"type":"level","speaker":"me","rms":0.0023}
+{"at":175.52,"type":"level","speaker":"them","rms":0.0013}
+{"at":175.63,"type":"final","speaker":"them","seg":26,"t0":165.67,"t1":175.3,"text":"So Diego owns the image cache fix for 4.2.1, and Jordan sends the over the air mitigation today and writes up the offline plan by Friday."}
+{"at":176.01,"type":"level","speaker":"me","rms":0.0026}
+{"at":176.02,"type":"level","speaker":"them","rms":0.0039}
+{"at":176.51,"type":"level","speaker":"me","rms":0.0031}
+{"at":176.52,"type":"level","speaker":"them","rms":0.0036}
+{"at":177.01,"type":"level","speaker":"me","rms":0.003}
+{"at":177.02,"type":"level","speaker":"them","rms":0.0019}
+{"at":177.51,"type":"level","speaker":"me","rms":0.0026}
+{"at":177.52,"type":"level","speaker":"them","rms":0.002}
+{"at":178.01,"type":"level","speaker":"me","rms":0.0034}
+{"at":178.02,"type":"level","speaker":"them","rms":0.0587}
+{"at":178.51,"type":"level","speaker":"me","rms":0.0028}
+{"at":178.52,"type":"level","speaker":"them","rms":0.063}
+{"at":178.65,"type":"partial","speaker":"them","seg":27,"t0":178,"t1":178.5,"text":"sounds"}
+{"at":178.94,"type":"spk","speaker":"them","t0":177.95,"t1":178.84,"spk":"S2","conf":0.9,"src":"diar"}
+{"at":179.01,"type":"level","speaker":"me","rms":0.0018}
+{"at":179.02,"type":"level","speaker":"them","rms":0.0034}
+{"at":179.1,"type":"final","speaker":"them","seg":27,"t0":178,"t1":178.74,"text":"Sounds good."}
+{"at":179.51,"type":"level","speaker":"me","rms":0.0021}
+{"at":179.52,"type":"level","speaker":"them","rms":0.0635}
+{"at":179.69,"type":"partial","speaker":"them","seg":28,"t0":179.04,"t1":179.54,"text":"thanks"}
+{"at":179.98,"type":"spk","speaker":"them","t0":178.99,"t1":179.88,"spk":"S2","conf":0.9,"src":"diar"}
+{"at":180.01,"type":"level","speaker":"me","rms":0.0024}
+{"at":180.02,"type":"level","speaker":"them","rms":0.0029}
+{"at":180.12,"type":"final","speaker":"them","seg":28,"t0":179.04,"t1":179.78,"text":"Thanks, Maya."}
+{"at":180.51,"type":"level","speaker":"me","rms":0.0027}
+{"at":180.52,"type":"level","speaker":"them","rms":0.0331}
+{"at":180.73,"type":"partial","speaker":"them","seg":29,"t0":180.08,"t1":180.58,"text":"i'll"}
+{"at":181.01,"type":"level","speaker":"me","rms":0.004}
+{"at":181.02,"type":"level","speaker":"them","rms":0.0425}
+{"at":181.19,"type":"partial","speaker":"them","seg":29,"t0":180.08,"t1":181.04,"text":"i'll share"}
+{"at":181.51,"type":"level","speaker":"me","rms":0.004}
+{"at":181.52,"type":"level","speaker":"them","rms":0.0532}
+{"at":181.78,"type":"partial","speaker":"them","seg":29,"t0":180.08,"t1":181.63,"text":"i'll share the crash"}
+{"at":182.01,"type":"level","speaker":"me","rms":0.0012}
+{"at":182.02,"type":"level","speaker":"them","rms":0.0756}
+{"at":182.23,"type":"partial","speaker":"them","seg":29,"t0":180.08,"t1":182.08,"text":"i'll share the crash dashboard"}
+{"at":182.51,"type":"level","speaker":"me","rms":0.0017}
+{"at":182.52,"type":"level","speaker":"them","rms":0.0317}
+{"at":182.81,"type":"partial","speaker":"them","seg":29,"t0":180.08,"t1":182.66,"text":"i'll share the crash dashboard in"}
+{"at":183.01,"type":"level","speaker":"me","rms":0.0023}
+{"at":183.02,"type":"level","speaker":"them","rms":0.0792}
+{"at":183.24,"type":"spk","speaker":"them","t0":180.03,"t1":183.14,"spk":"S2","conf":0.9,"src":"diar"}
+{"at":183.3,"type":"final","speaker":"them","seg":29,"t0":180.08,"t1":183.04,"text":"I'll share the crash dashboard in the channel."}
+{"at":183.51,"type":"level","speaker":"me","rms":0.0022}
+{"at":183.52,"type":"level","speaker":"them","rms":0.0034}
+{"at":184.01,"type":"level","speaker":"me","rms":0.0025}
+{"at":184.02,"type":"level","speaker":"them","rms":0.0017}
+{"at":184.51,"type":"level","speaker":"me","rms":0.0016}
+{"at":184.52,"type":"level","speaker":"them","rms":0.0036}
+{"at":185.01,"type":"level","speaker":"me","rms":0.0017}
+{"at":185.02,"type":"level","speaker":"them","rms":0.0014}
+{"at":185.51,"type":"level","speaker":"me","rms":0.001}
+{"at":185.52,"type":"level","speaker":"them","rms":0.0672}
+{"at":186.01,"type":"level","speaker":"me","rms":0.0038}
+{"at":186.02,"type":"level","speaker":"them","rms":0.0556}
+{"at":186.15,"type":"partial","speaker":"them","seg":30,"t0":185.5,"t1":186,"text":"thanks"}
+{"at":186.44,"type":"spk","speaker":"them","t0":185.45,"t1":186.34,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":186.51,"type":"final","speaker":"them","seg":30,"t0":185.5,"t1":186.24,"text":"Thanks, Diego."}
+{"at":186.51,"type":"level","speaker":"me","rms":0.0012}
+{"at":186.52,"type":"level","speaker":"them","rms":0.0024}
+{"at":187.01,"type":"level","speaker":"me","rms":0.0026}
+{"at":187.02,"type":"level","speaker":"them","rms":0.0406}
+{"at":187.19,"type":"partial","speaker":"them","seg":31,"t0":186.54,"t1":187.04,"text":"thanks"}
+{"at":187.48,"type":"spk","speaker":"them","t0":186.49,"t1":187.38,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":187.51,"type":"level","speaker":"me","rms":0.0024}
+{"at":187.52,"type":"level","speaker":"them","rms":0.0027}
+{"at":187.54,"type":"final","speaker":"them","seg":31,"t0":186.54,"t1":187.28,"text":"Thanks, Jordan."}
+{"at":188.01,"type":"level","speaker":"me","rms":0.0014}
+{"at":188.02,"type":"level","speaker":"them","rms":0.0343}
+{"at":188.23,"type":"partial","speaker":"them","seg":32,"t0":187.58,"t1":188.08,"text":"talk"}
+{"at":188.51,"type":"level","speaker":"me","rms":0.003}
+{"at":188.52,"type":"spk","speaker":"them","t0":187.53,"t1":188.42,"spk":"S1","conf":0.9,"src":"diar"}
+{"at":188.52,"type":"level","speaker":"them","rms":0.0038}
+{"at":188.6,"type":"final","speaker":"them","seg":32,"t0":187.58,"t1":188.32,"text":"Talk tomorrow."}
+{"at":189.01,"type":"level","speaker":"me","rms":0.0038}
+{"at":189.02,"type":"level","speaker":"them","rms":0.0013}
+{"at":189.51,"type":"level","speaker":"me","rms":0.002}
+{"at":189.52,"type":"level","speaker":"them","rms":0.001}
+{"at":190.01,"type":"level","speaker":"me","rms":0.0024}
+{"at":190.02,"type":"level","speaker":"them","rms":0.0039}
+{"at":190.51,"type":"level","speaker":"me","rms":0.0026}
+{"at":190.52,"type":"level","speaker":"them","rms":0.002}
+{"at":191.01,"type":"level","speaker":"me","rms":0.0324}
+{"at":191.02,"type":"level","speaker":"them","rms":0.0022}
+{"at":191.51,"type":"level","speaker":"me","rms":0.0791}
+{"at":191.52,"type":"level","speaker":"them","rms":0.0038}
+{"at":191.65,"type":"partial","speaker":"me","seg":9,"t0":191,"t1":191.5,"text":"thanks"}
+{"at":192.01,"type":"level","speaker":"me","rms":0.0037}
+{"at":192.02,"type":"level","speaker":"them","rms":0.0011}
+{"at":192.24,"type":"final","speaker":"me","seg":9,"t0":191,"t1":191.87,"text":"Thanks, bye."}
+{"at":192.51,"type":"level","speaker":"me","rms":0.0028}
+{"at":192.52,"type":"level","speaker":"them","rms":0.0026}
+{"at":193.01,"type":"level","speaker":"me","rms":0.0016}
+{"at":193.02,"type":"level","speaker":"them","rms":0.002}
+{"at":193.51,"type":"level","speaker":"me","rms":0.0015}
+{"at":193.52,"type":"level","speaker":"them","rms":0.0031}
+{"at":194.01,"type":"level","speaker":"me","rms":0.0011}
+{"at":194.02,"type":"level","speaker":"them","rms":0.0026}
+{"at":194.51,"type":"level","speaker":"me","rms":0.0027}
+{"at":194.52,"type":"level","speaker":"them","rms":0.0022}
+{"at":195.01,"type":"level","speaker":"me","rms":0.0033}
+{"at":195.02,"type":"level","speaker":"them","rms":0.0032}
+{"at":195.51,"type":"level","speaker":"me","rms":0.0021}
+{"at":195.52,"type":"level","speaker":"them","rms":0.0038}
+{"at":196.01,"type":"level","speaker":"me","rms":0.0032}
+{"at":196.02,"type":"level","speaker":"them","rms":0.0026}
+{"at":196.17,"type":"bye"}

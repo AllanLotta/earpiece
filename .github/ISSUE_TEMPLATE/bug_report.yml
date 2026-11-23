@@ -1,0 +1,62 @@
+name: Bug report
+description: Something does not work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Logs and transcripts contain what people said on your calls:
+        remove names and anything private before pasting them here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Does it also happen with `earpiece demo`?
+      placeholder: |
+        1. earpiece start --title "Test"
+        2. ...
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Capture app (audio, permissions, panel, notch island)
+        - Transcription or speaker names
+        - AI answers or buttons
+        - Server, files or CLI
+        - Install or setup
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Output of `earpiece status`
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log lines (`earpiece logs -n 200`), redacted
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Earpiece (`earpiece version`), macOS, Node (`node -v`), Claude Code (`claude --version`)
+      placeholder: Earpiece 0.1.0, macOS 26.1, Node 22.12.0, Claude Code 2.1.0
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed names, transcript text and anything private from what I pasted.
+          required: true

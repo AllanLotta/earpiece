@@ -1,0 +1,124 @@
+{
+  "host": "127.0.0.1",
+  "ingestPort": 4517,
+  "httpPort": 4518,
+  "stateDir": "~/.earpiece",
+  "outputDir": "~/Documents/Earpiece",
+  "replayOutputDir": "~/.earpiece/replays",
+  "timezone": null,
+  "resumeWindowSec": 300,
+  "locale": "en-US",
+  "profile": {
+    "name": "",
+    "about": "",
+    "assistLanguage": null,
+    "recapLanguage": "English"
+  },
+  "notes": {
+    "root": null,
+    "files": [],
+    "dirs": [],
+    "maxTokens": 40000,
+    "bytesPerToken": 2.15
+  },
+  "turns": {
+    "pauseMs": 1200,
+    "partialHoldMs": 3000,
+    "splitMinSec": 1,
+    "splitMinWords": 3
+  },
+  "echoText": {
+    "enabled": true,
+    "holdMs": 3000,
+    "padSec": 1,
+    "minOverlap": 0.5
+  },
+  "auto": {
+    "mode": "questions",
+    "minGapMs": 8000,
+    "gate": true,
+    "dedupeWindowMs": 600000,
+    "dedupeJaccard": 0.6,
+    "proactiveEveryTurns": 6,
+    "proactiveMinGapMs": 45000,
+    "pauseAtUtilization": 0.92,
+    "manualHoldMs": 5000,
+    "speculative": {
+      "enabled": true,
+      "maxPerMinute": 6,
+      "settleMs": 80,
+      "quietSec": 0.35,
+      "tailSec": 0.3,
+      "quietMs": 600,
+      "quietRms": 0.004
+    },
+    "window": {
+      "minWords": 30,
+      "minSentences": 4,
+      "maxParts": 3
+    },
+    "stuck": {
+      "enabled": true,
+      "maxChars": 24,
+      "maxWords": 8,
+      "minShort": 1,
+      "silenceMs": 4000,
+      "windowMs": 25000
+    }
+  },
+  "vocab": {
+    "source": "~/.earpiece/vocab.json",
+    "base": "vocab.base.txt",
+    "minSim": 1,
+    "watchMs": 1000
+  },
+  "llm": {
+    "claudeBin": null,
+    "cwd": null,
+    "fast": {
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "pool": 2
+    },
+    "deep": {
+      "model": "claude-sonnet-5-5",
+      "effort": "low",
+      "tools": "Read,Grep,Glob",
+      "maxTurns": 4
+    },
+    "gate": {
+      "model": "claude-haiku-5-5",
+      "effort": "low"
+    },
+    "replaceAtTokens": 100000,
+    "requestTimeoutMs": 90000,
+    "recapTimeoutMs": 90000,
+    "shutdownRecapTimeoutMs": 20000,
+    "compact": {
+      "enabled": true,
+      "atLines": 100,
+      "keep": 30
+    }
+  },
+  "answerStyle": "script",
+  "speakers": {
+    "relabelSec": 60,
+    "voteExpireSec": 90
+  },
+  "voices": {
+    "path": "~/.earpiece/voices.json",
+    "minSim": 0.5,
+    "minMargin": 0.1,
+    "minLearnSec": 3,
+    "learnInReplay": false
+  },
+  "record": {
+    "enabled": false,
+    "dir": "~/.earpiece/audio"
+  },
+  "post": {
+    "enabled": true,
+    "cmd": null,
+    "timeoutMs": 120000
+  }
+}
