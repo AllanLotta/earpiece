@@ -11,6 +11,7 @@ and writes the answer before you need it, in the notch, right under your camera.
 The AI is the Claude plan you already pay for.
 
 [![CI](https://github.com/AllanLotta/earpiece/actions/workflows/ci.yml/badge.svg)](https://github.com/AllanLotta/earpiece/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/AllanLotta/earpiece?color=7c5cff)](https://github.com/AllanLotta/earpiece/releases/latest)
 ![macOS 26+](https://img.shields.io/badge/macOS-26%2B-black?logo=apple)
 ![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
 ![Node 22](https://img.shields.io/badge/Node-22-5FA04E?logo=nodedotjs&logoColor=white)
@@ -27,13 +28,18 @@ The AI is the Claude plan you already pay for.
 
 ## Try it in 2 minutes
 
+Grab the zip from the [latest release](https://github.com/AllanLotta/earpiece/releases/latest): the app is prebuilt,
+signed with a Developer ID and **notarized by Apple**, so there's nothing to compile.
+
 ```bash
-git clone https://github.com/AllanLotta/earpiece.git
-cd earpiece
-./install.sh        # builds the app, links the `earpiece` command
+unzip Earpiece-0.1.0-macos.zip && cd Earpiece-0.1.0
+./install.sh        # links the `earpiece` command
 earpiece setup      # your name and what you do, so answers sound like you
 earpiece demo       # a sample meeting in your browser, no permissions needed
 ```
+
+Prefer to build it yourself? `git clone https://github.com/AllanLotta/earpiece.git && cd earpiece && ./install.sh`
+(needs Xcode 26 / Swift 6.1+).
 
 `install.sh` links `earpiece` into `~/.local/bin`; if your shell can't find it, add that folder to your PATH: `export PATH="$HOME/.local/bin:$PATH"` (in `~/.zshrc`).
 
@@ -45,7 +51,7 @@ earpiece start --title "Sprint planning" --with "Maya, Diego"
 earpiece stop       # writes the transcript + recap as Markdown
 ```
 
-You need **macOS 26+** (Apple silicon recommended), **Node 22.7+**, **Xcode 26 / Swift 6.1+** to build, and
+You need **macOS 26+** (Apple silicon recommended), **Node 22.7+** and
 **[Claude Code](https://docs.claude.com/en/docs/claude-code)** logged in with your Claude plan (run `claude` once).
 
 ## Why
