@@ -10,6 +10,8 @@ Earpiece listens to your calls on your Mac, transcribes them on-device, notices 
 and writes the answer before you need it, in the notch, right under your camera. No bot joins the meeting. No API keys.
 The AI is the Claude plan you already pay for.
 
+An open-source, local-first alternative to Cluely, Granola and Otter.
+
 [![CI](https://github.com/AllanLotta/earpiece/actions/workflows/ci.yml/badge.svg)](https://github.com/AllanLotta/earpiece/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/AllanLotta/earpiece?color=7c5cff)](https://github.com/AllanLotta/earpiece/releases/latest)
 ![macOS 26+](https://img.shields.io/badge/macOS-26%2B-black?logo=apple)
@@ -59,7 +61,7 @@ You need **macOS 26+** (Apple silicon recommended), **Node 22.7+** and
 Every meeting assistant out there either sends a bot into your call, uploads your audio to someone's cloud, or wants
 another monthly subscription. Most of them only give you notes *after* the meeting, when it's too late to sound smart.
 
-Earpiece is the opposite:
+Earpiece is the opposite, and it's open source (MIT), so you can read every line that touches your audio:
 
 - ⚡ **Real time, not after the fact.** It catches the question while it's being asked and has a script ready by the
   time they stop talking. The fast lane starts answering in **under a second**.
