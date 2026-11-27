@@ -19,6 +19,7 @@ An open-source, local-first alternative to Cluely, Granola and Otter.
 ![Node 22](https://img.shields.io/badge/Node-22-5FA04E?logo=nodedotjs&logoColor=white)
 ![Zero dependencies](https://img.shields.io/badge/server%20deps-0-success)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Mentioned in Awesome Mac](https://awesome.re/mentioned-badge-flat.svg)](https://github.com/jaywcjlove/awesome-mac#audio-record-and-process)
 
 <img src="docs/images/demo.gif" alt="Earpiece answering questions live during a call" width="880">
 
