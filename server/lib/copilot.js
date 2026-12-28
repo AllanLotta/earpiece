@@ -160,7 +160,7 @@ export class Copilot {
 
   // record: true records this meeting's audio even when record.enabled is off
   // (`earpiece start --record`).
-  startMeeting({ title, participants, source = 'manual', outputDir, type, user, record } = {}) {
+  startMeeting({ title, agenda, participants, source = 'manual', outputDir, type, user, record } = {}) {
     if (this.meeting) return { error: 'A meeting is already open.', status: 409, meeting: this.meetingInfo() };
     if (this.recoverable) {
       // `earpiece start` after a crash: same (or no) title continues the call.
@@ -176,6 +176,9 @@ export class Copilot {
       outputDir: outputDir || this.cfg.outputDir, user: this.user(),
     }).open();
     m.recordAudio = !!this.cfg.record.enabled || record === true;
+    // Keep the invite description in memory only. The transcript retains
+    // the usual title and participant fields, including on crash recovery.
+    if (typeof agenda === 'string') m.agenda = agenda.slice(0, 1500);
     this.meeting = m;
     this.vocab.setParticipants(m.participants || []);
     this.updateNames();

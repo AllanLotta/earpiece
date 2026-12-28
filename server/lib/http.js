@@ -46,7 +46,7 @@ export function createHttp(cp, cfg, hooks = {}) {
     'POST /api/ask': (b) => cp.ask(b),
     'POST /api/auto': (b) => cp.setAuto(b.mode),
     'POST /api/locale': (b) => cp.setLocale(b.locale),
-    'POST /api/meeting/start': (b) => cp.startMeeting({ title: b.title, participants: b.participants, type: b.type, record: b.record === true }),
+    'POST /api/meeting/start': (b) => cp.startMeeting({ title: b.title, agenda: b.agenda, participants: b.participants, type: b.type, record: b.record === true }),
     'POST /api/meeting/stop': (b) => b.id != null && b.id !== cp.meeting?.id
       ? { status: 409, error: 'Meeting changed.' }
       : cp.stopMeeting({ recap: b.recap !== false, stopCapture: b.stopCapture !== false }),

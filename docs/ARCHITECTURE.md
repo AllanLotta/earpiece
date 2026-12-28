@@ -29,6 +29,15 @@ checks the small `/api/menu` response only when the server PID file exists.
 `stop --if-meeting ID` checks the ID both in the CLI and at the stop endpoint.
 If the call changed or finalization failed, it leaves the processes alone.
 
+The helper is a signed nested app with its own EventKit permission description.
+It refreshes the chosen calendar when opened, after changes or wake, and
+every 45 seconds. Before starting, it checks the occurrence and its current
+details again. It passes one JSON object through stdin to `start --invite`.
+The server accepts an optional `agenda` in `POST /api/meeting/start`.
+The worker's opening user message labels invitation text as untrusted.
+After a server crash, the saved title and participants survive but the agenda
+is not restored. Manual calls and replays do not require calendar permission.
+
 Nothing listens beyond `127.0.0.1`, and no audio ever leaves the Mac. See
 [PRIVACY.md](PRIVACY.md) for what goes where.
 

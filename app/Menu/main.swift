@@ -9,14 +9,22 @@ struct Status: Decodable {
 
 // Pass user input as separate arguments. The launcher owns capture permissions,
 // recovery, file naming and the entire finalization sequence.
-func invoke(_ node: String, _ args: [String]) -> String? {
+func invoke(_ node: String, _ args: [String], input: Data? = nil) -> String? {
     let task = Process()
     task.executableURL = URL(fileURLWithPath: node)
     task.arguments = args
     task.standardOutput = FileHandle.nullDevice
+    let pipe = Pipe()
+    if input != nil { task.standardInput = pipe }
     let errors = Pipe()
     task.standardError = errors
     do { try task.run() } catch { return error.localizedDescription }
+    if let input {
+        do {
+            try pipe.fileHandleForWriting.write(contentsOf: input)
+            try pipe.fileHandleForWriting.close()
+        } catch { return error.localizedDescription }
+    }
     let data = errors.fileHandleForReading.readDataToEndOfFile()
     task.waitUntilExit()
     if task.terminationStatus == 0 { return nil }
@@ -37,6 +45,8 @@ func recentCalls(in folder: URL) -> [URL] {
 final class Launcher: NSObject, NSMenuDelegate {
     let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     let menu = NSMenu()
+    let feed = CalendarFeed()
+    var canStart: Bool { busy == nil && pendingStart == nil && status?.id == nil && status?.closing != true }
     let node = CommandLine.arguments[1]
     let cli = CommandLine.arguments[2]
     let pid = CommandLine.arguments[3] + "/server.pid"
@@ -50,6 +60,11 @@ final class Launcher: NSObject, NSMenuDelegate {
 
     override init() {
         super.init()
+        feed.onStart = { [weak self] event in
+            guard let self, self.canStart, let data = try? JSONEncoder().encode(event.invite) else { return }
+            self.run(["start", "--invite"], input: data)
+        }
+        feed.onError = { [weak self] error in self?.showError(error) }
         menu.autoenablesItems = false
         menu.delegate = self
         item.menu = menu
@@ -102,6 +117,7 @@ final class Launcher: NSObject, NSMenuDelegate {
 
     func update(_ snapshot: Status?) {
         status = snapshot
+        feed.tick(canStart: canStart)
         if status?.connected == true || status?.closing == true { pendingStart = nil }
         if let deadline = pendingStart, deadline < Date() {
             pendingStart = nil
@@ -123,6 +139,7 @@ final class Launcher: NSObject, NSMenuDelegate {
         menu.removeAllItems()
         add("Earpiece · " + summary, "headphones", nil).isEnabled = false
         menu.addItem(.separator())
+        feed.populate(self, canStart: canStart)
         if busy == nil && pendingStart == nil && status?.closing != true {
             if let s = status, let id = s.id {
                 if !s.connected && !s.replay {
@@ -163,13 +180,13 @@ final class Launcher: NSObject, NSMenuDelegate {
         alert.runModal()
     }
 
-    func run(_ args: [String]) {
+    func run(_ args: [String], input: Data? = nil) {
         guard busy == nil, pendingStart == nil else { return }
         let starting = args.first == "start"
         busy = starting ? "Starting…" : "Saving…"
         display()
         Task {
-            let error = await Task.detached { [node, cli] in invoke(node, [cli] + args) }.value
+            let error = await Task.detached { [node, cli] in invoke(node, [cli] + args, input: input) }.value
             busy = nil
             if let error { showError(error) }
             else if starting && status?.connected != true { pendingStart = Date().addingTimeInterval(20) }
@@ -231,6 +248,7 @@ final class Launcher: NSObject, NSMenuDelegate {
     }
 }
 
+signal(SIGPIPE, SIG_IGN)
 guard CommandLine.arguments.count == 6, UInt16(CommandLine.arguments[5]) != nil else { exit(2) }
 let app = NSApplication.shared
 app.setActivationPolicy(.accessory)

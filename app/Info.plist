@@ -33,5 +33,7 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Read your selected calendar for upcoming calls. Only when you start a call are the title, invitee names and agenda shared with Claude.</string>
 </dict>
 </plist>

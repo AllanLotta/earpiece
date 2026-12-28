@@ -2,6 +2,7 @@
 // earpiece: command-line launcher for Earpiece (local server + Earpiece.app).
 // Node 22, no dependencies. `earpiece help` lists the commands.
 import fs from 'node:fs';
+import { inviteStart } from '../server/lib/invite.js';
 import { manageMenu } from '../server/lib/menu.js';
 import os from 'node:os';
 import path from 'node:path';
@@ -180,6 +181,7 @@ async function warnIfLoggedOut() {
 // ---------- commands ----------
 
 async function cmdStart(o) {
+  const invite = o.invite ? inviteStart(JSON.parse(fs.readFileSync(0, 'utf8'))) : null;
   const type = o.type?.toLowerCase();
   if (type && !MEETING_TYPES.includes(type)) throw usage(`--type must be one of: ${MEETING_TYPES.join(', ')}`);
   // The call's language: --locale, else the config's `locale`. Checked before anything starts.
@@ -190,13 +192,14 @@ async function cmdStart(o) {
   }
   if (!fs.existsSync(USER_CONFIG)) say('Tip: run `earpiece setup` once so the AI knows your name and role.');
   const s = await ensureServer();
+  if (invite && (s.meeting.open || s.capture?.connected)) throw fail('A call is already active.');
   // An explicit --locale always applies; otherwise a server left on another
   // language by an earlier call goes back to the config's, unless a meeting is open.
   if (o.locale !== undefined || (!s.meeting.open && s.locale !== locale)) await api('/api/locale', { locale }).catch((e) => say(`Locale: ${e.message}`));
   if (s.meeting.open) say(`A meeting is already open: ${s.meeting.title}${o.record && !s.meeting.recordAudio ? ' (not recorded: --record applies to a new meeting)' : ''}`);
   // Without these, the app's first message opens an untitled meeting.
-  else if (o.title || type || o.with || o.record || o['no-app']) {
-    const r = await api('/api/meeting/start', { title: o.title || undefined, type: type || undefined, participants: o.with || undefined, record: o.record || undefined });
+  else if (invite || o.title || type || o.with || o.record || o['no-app']) {
+    const r = await api('/api/meeting/start', invite ?? { title: o.title || undefined, type: type || undefined, participants: o.with || undefined, record: o.record || undefined });
     const m = r.meeting;
     say(`${r.resumed ? 'Meeting resumed' : 'Meeting started'}: ${m.title}${m.participants?.length ? ` (with ${m.participants.join(', ')})` : ''}`);
     if (o.record && m.recordAudio) say(`The call's audio will be recorded to ${cfg.record?.dir || '~/.earpiece/audio'} (kept until you delete it).`);
@@ -487,7 +490,7 @@ Options for start
   --no-open        do not open the browser`;
 
 const COMMANDS = {
-  start: { run: cmdStart, opts: { title: 'str', with: 'str', type: 'str', locale: 'str', record: 'bool', 'share-panel': 'bool', 'no-app': 'bool', 'no-open': 'bool' } },
+  start: { run: cmdStart, opts: { invite: 'bool', title: 'str', with: 'str', type: 'str', locale: 'str', record: 'bool', 'share-panel': 'bool', 'no-app': 'bool', 'no-open': 'bool' } },
   menu: { run: (o) => manageMenu(ROOT, cfg, o.remove), opts: { remove: 'bool' } },
   stop: { run: cmdStop, opts: { 'if-meeting': 'str' } },
   status: { run: cmdStatus },

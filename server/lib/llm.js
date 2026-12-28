@@ -1,3 +1,4 @@
+import { meetingIntro } from './invite.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { EventEmitter } from 'node:events';
@@ -133,9 +134,9 @@ export class Llm extends EventEmitter {
   }
 
   prime(w, extra) {
-    const title = this.meeting.title;
+    const intro = meetingIntro(this.meeting);
     const t0 = performance.now();
-    const text = `${extra ? `${extra}\n\n` : ''}A meeting is ${extra ? 'in progress' : 'starting'}: "${title}". You will get transcript chunks and tasks. For now reply with just: ok`;
+    const text = `${extra ? `${extra}\n\n` : ''}A meeting is ${extra ? 'in progress' : 'starting'}: ${intro}. You will get transcript chunks and tasks. For now reply with just: ok`;
     w.send({
       kind: 'prime', text,
       onDone: (r) => {

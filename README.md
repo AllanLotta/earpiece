@@ -62,6 +62,30 @@ Markdown transcripts. **Open Calls Folder** goes to your configured folder.
 bring the icon back or refresh it after changing paths, ports or Node versions.
 `earpiece menu --remove` disables the login item and keeps your calls.
 
+### Google Calendar and other work calendars
+
+1. In **Calendar** on your Mac, choose **Settings → Accounts → + → Google** and
+   sign in to your work account. Enable Calendars. Skip this step if your
+   calendar is already visible. [Google sync guide](https://support.google.com/calendar/answer/99358).
+2. Build from this checkout and run `earpiece menu` once, including after upgrading
+   an older menu. Click the headphones → **Connect Calendar…**, allow calendar
+   access and select the work calendar. No developer project or API key is needed.
+3. Choose **Start** beside the next meeting, or **Join and Start** to also open a
+   recognized Google Meet, Zoom or Teams link in your browser. The meeting
+   title, guest names available on the Mac and agenda are filled in automatically.
+   The conferencing service may still ask you to join.
+
+The **Calendar** submenu shows up to eight ongoing or upcoming meetings in the
+next seven days. All-day events, cancellations and invitations you declined are
+skipped. A meeting needs another participant or a recognized call link.
+Changes follow the Mac's calendar sync schedule. If your organization blocks
+calendar sync to macOS, manual starts still work.
+
+A small reminder appears five minutes before a meeting while the menu is
+running and idle. Choose 1, 5 or 10 minutes or turn reminders off. Nothing
+records until you click. Use **Calendar → Disconnect** to stop reading events.
+[What the AI receives](docs/PRIVACY.md#calendar-access).
+
 ### Start from Terminal
 
 ```bash

@@ -58,3 +58,7 @@ jobs:
       # ad hoc (codesign --verify --strict), the same path as install.sh.
       - name: Build, bundle and sign
         run: app/build.sh
+      - name: Calendar tests without account access
+        run: |
+          swiftc -swift-version 6 app/Menu/Invite.swift test/CalendarTests.swift -o "$RUNNER_TEMP/calendar-tests"
+          "$RUNNER_TEMP/calendar-tests"

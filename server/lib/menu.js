@@ -20,7 +20,7 @@ export function menuAgent(root, cfg, env = process.env) {
     Label: label, RunAtLoad: true, ProcessType: 'Interactive',
     WorkingDirectory: root, EnvironmentVariables: vars,
     ProgramArguments: [
-      path.join(root, 'app/build/Earpiece.app/Contents/Helpers/EarpieceMenu'),
+      path.join(root, 'app/build/Earpiece.app/Contents/Helpers/EarpieceMenu.app/Contents/MacOS/EarpieceMenu'),
       process.execPath, path.join(root, 'bin/earpiece'), cfg.stateDir, cfg.outputDir, String(cfg.httpPort),
     ],
   };

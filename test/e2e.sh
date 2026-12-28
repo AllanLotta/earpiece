@@ -65,6 +65,20 @@ n=$(grep -c '^\*\*\[[0-9][0-9]*:[0-9][0-9]\]' "$md")
 echo "$out" | grep -q 'Server stopped' && ok "stop stops the server" || bad "stop output: $out"
 node "$CLI" status | grep -q '^Server: stopped' && ok "status: stopped after stop" || bad "server still answers after stop"
 
+# --- the headphones menu sends the selected invite over a pipe
+export FAKE_CLAUDE_LOG="$TMP/worker-invites.jsonl"
+invite='{"title":"Roadmap sync","participants":["Maya","Diego"],"context":"Choose the launch window"}'
+printf '%s' "$invite" | node "$CLI" start --invite --no-app --no-open > "$TMP/invite.out" 2>&1 \
+  && ok "menu starts from an invitation" || bad "invite start"
+grep -q 'Choose the launch window' "$FAKE_CLAUDE_LOG" && ok "AI receives the agenda" || bad "no agenda in AI request"
+if printf '%s' "$invite" | node "$CLI" start --invite --no-app --no-open >/dev/null 2>&1; then bad "started over an active call"
+else ok "an active call is preserved"; fi
+md=$(node "$CLI" stop | sed -n 's/^Saved: //p')
+if grep -q 'Roadmap sync' "$md" && grep -q 'Maya' "$md" && ! grep -q 'Choose the launch window' "$md" "${md%.md}.jsonl"; then
+  ok "title and participants saved without copying the invitation body"
+else bad "wrong invite transcript"; fi
+unset FAKE_CLAUDE_LOG
+
 # --- demo goes to the replays folder, never to the calls folder
 calls_before=$(ls "$EARPIECE_OUTPUT_DIR" | wc -l)
 out=$(node "$CLI" demo --speed 0 --no-open 2>&1)

@@ -44,9 +44,10 @@ fi
 plutil -lint -s "$APP/Contents/Info.plist"
 
 # A separate executable keeps the menu available while capture is stopped.
-MENU="$APP/Contents/Helpers/EarpieceMenu"
-mkdir -p "$APP/Contents/Helpers"
-swiftc -swift-version 6 -O Menu/main.swift -o "$MENU"
+MENU="$APP/Contents/Helpers/EarpieceMenu.app"
+mkdir -p "$MENU/Contents/MacOS"
+cp Menu/Info.plist "$MENU/Contents/Info.plist"
+swiftc -swift-version 6 -O Menu/*.swift -o "$MENU/Contents/MacOS/EarpieceMenu"
 if [[ -n "${EARPIECE_SIGN_ID:-}" ]]; then
   codesign --force --options runtime --timestamp --sign "$EARPIECE_SIGN_ID" --identifier "$BUNDLE_ID.menu" "$MENU"
   # Developer ID + hardened runtime. The hardened runtime blocks the microphone

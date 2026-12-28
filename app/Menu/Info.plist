@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key><string>io.github.allanlotta.earpiece.menu</string>
+  <key>CFBundleExecutable</key><string>EarpieceMenu</string>
+  <key>CFBundleName</key><string>Earpiece Menu</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>LSUIElement</key><true/>
+  <key>NSCalendarsFullAccessUsageDescription</key><string>Read your selected calendar for upcoming calls. Only when you start a call are the title, invitee names and agenda shared with Claude.</string>
+</dict>
+</plist>

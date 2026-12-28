@@ -5,6 +5,8 @@ All notable changes to Earpiece are listed here. The format follows
 
 ## Unreleased
 
+- Connect a synced work calendar, get an in-app reminder and start from an invitation with its title, guests and agenda. Optionally open the call link too.
+
 - Start, reconnect and finish calls from an optional macOS headphones menu. Open recent transcripts directly from the menu.
 - Keep an existing raw log separate when its Markdown file is missing and a new call has the same minute and title.
 

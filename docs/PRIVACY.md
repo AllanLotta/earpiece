@@ -45,6 +45,25 @@ A voice vector identifies a person. Earpiece treats it that way:
   the call `.jsonl` records voice matches without the vector.
 - "Forget this voice" in the panel deletes a person from the bank.
 
+## Calendar access
+
+The optional menu reads one calendar through macOS EventKit. Reading events
+requires the system's full Calendar permission. The menu only reads events,
+never edits them or responds to invitations. The Mac handles account sign-in
+and sync. Earpiece stores the selected calendar identifier and reminder
+preference in the menu's local defaults. Disconnecting clears the selection.
+You can revoke access in System Settings → Privacy & Security → Calendars.
+
+Upcoming events and reminders stay in the menu process until you start a call.
+On start, the title, invited names, scheduled time and up to 1,200 characters
+of cleaned event notes go to the local server and Claude. A missing display
+name may be derived from the part of an email address before the @ sign.
+The menu filters links and common dial-in lines from notes. Treat the remaining
+text as shared with Claude. The separate join URL stays in the menu and
+opens only on request. Transcripts keep the usual title and participant fields.
+The invitation description is not copied into those files as a separate field.
+AI answers and recaps can reference the agenda.
+
 ## What goes to Claude
 
 Earpiece runs Claude through Claude Code (`claude -p`) under your own login,
