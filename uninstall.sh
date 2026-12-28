@@ -33,6 +33,9 @@ fi
 
 # Stop the server and the app first (closes and saves an open meeting).
 if command -v node >/dev/null 2>&1 && [[ -f "$TARGET" ]]; then
+  if [[ -f "$HOME/Library/LaunchAgents/io.github.allanlotta.earpiece.menu.plist" ]]; then
+    node "$TARGET" menu --remove
+  fi
   node "$TARGET" stop || true
 fi
 

@@ -43,12 +43,18 @@ if [[ -f ../VERSION ]]; then
 fi
 plutil -lint -s "$APP/Contents/Info.plist"
 
+# A separate executable keeps the menu available while capture is stopped.
+MENU="$APP/Contents/Helpers/EarpieceMenu"
+mkdir -p "$APP/Contents/Helpers"
+swiftc -swift-version 6 -O Menu/main.swift -o "$MENU"
 if [[ -n "${EARPIECE_SIGN_ID:-}" ]]; then
+  codesign --force --options runtime --timestamp --sign "$EARPIECE_SIGN_ID" --identifier "$BUNDLE_ID.menu" "$MENU"
   # Developer ID + hardened runtime. The hardened runtime blocks the microphone
   # unless the audio-input entitlement is present (Earpiece.entitlements).
   codesign --force --options runtime --timestamp --sign "$EARPIECE_SIGN_ID" \
     --entitlements Earpiece.entitlements --identifier "$BUNDLE_ID" "$APP"
 else
+  codesign --force --sign - --identifier "$BUNDLE_ID.menu" "$MENU"
   # Ad-hoc signature. The code hash changes on every rebuild, so macOS may ask for
   # the Microphone / System Audio permissions again.
   codesign --force --sign - --identifier "$BUNDLE_ID" "$APP"

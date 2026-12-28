@@ -107,4 +107,7 @@ esac
 echo
 echo "Done. Next:"
 echo "  earpiece setup    your name and role for the AI, plus a requirements check"
+if [[ -x "$APP/Contents/Helpers/EarpieceMenu" ]]; then
+  echo "  earpiece menu     optional headphones menu, now and at login"
+fi
 echo "  earpiece demo     a sample meeting in your browser, no permissions needed"

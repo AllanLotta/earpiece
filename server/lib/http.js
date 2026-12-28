@@ -36,12 +36,20 @@ export function createHttp(cp, cfg, hooks = {}) {
 
   const routes = {
     'GET /api/state': () => cp.snapshot(),
+    // The menu needs status only. Never poll the transcript or the AI cards.
+    'GET /api/menu': () => ({
+      app: 'earpiece', id: cp.meeting?.id ?? null, closing: !!cp.stopping,
+      seconds: Math.floor(cp.meeting?.elapsedSec() ?? 0), turns: cp.meeting?.turns.length ?? 0,
+      connected: cp.capture.connected, replay: cp.meeting?.source === 'replay',
+    }),
     'POST /api/action': (b) => cp.action(b),
     'POST /api/ask': (b) => cp.ask(b),
     'POST /api/auto': (b) => cp.setAuto(b.mode),
     'POST /api/locale': (b) => cp.setLocale(b.locale),
     'POST /api/meeting/start': (b) => cp.startMeeting({ title: b.title, participants: b.participants, type: b.type, record: b.record === true }),
-    'POST /api/meeting/stop': (b) => cp.stopMeeting({ recap: b.recap !== false, stopCapture: b.stopCapture !== false }),
+    'POST /api/meeting/stop': (b) => b.id != null && b.id !== cp.meeting?.id
+      ? { status: 409, error: 'Meeting changed.' }
+      : cp.stopMeeting({ recap: b.recap !== false, stopCapture: b.stopCapture !== false }),
     'GET /api/vocab': () => cp.vocabState(),
     'POST /api/vocab/reload': () => cp.vocabReload(),
     'POST /api/vocab/fix': (b) => cp.vocabFix(b),

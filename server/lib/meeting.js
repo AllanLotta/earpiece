@@ -89,7 +89,8 @@ export class Meeting {
     const z = zonedParts(this.startedAt, this.timezone);
     const base = `${z.y}-${z.mo}-${z.d}-${z.h}${z.mi}-${slugify(this.title)}`;
     let name = base; let i = 2;
-    while (fs.existsSync(path.join(this.outputDir, `${name}.md`))) name = `${base}-${i++}`;
+    // A missing Markdown file does not mean the raw log is free to reuse.
+    while (['md', 'jsonl'].some(ext => fs.existsSync(path.join(this.outputDir, `${name}.${ext}`)))) name = `${base}-${i++}`;
     this.mdPath = path.join(this.outputDir, `${name}.md`);
     this.jsonlPath = path.join(this.outputDir, `${name}.jsonl`);
     fs.writeFileSync(this.mdPath, this.header(), { flag: 'wx' });

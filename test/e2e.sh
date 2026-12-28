@@ -50,7 +50,10 @@ c=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application
 [ "$c" = 200 ] && ok "button request -> $c" || bad "button request -> $c"
 sleep 2
 
-out=$(node "$CLI" stop 2>&1)
+menu_id=$(curl -sf "http://$H/api/menu" | node -pe 'JSON.parse(require("fs").readFileSync(0, "utf8")).id')
+node "$CLI" stop --if-meeting stale > /dev/null 2>&1
+[ $? = 1 ] && ok "stale menu action refused" || bad "stale stop was not rejected"
+out=$(node "$CLI" stop --if-meeting "$menu_id" 2>&1)
 md=$(echo "$out" | sed -n 's/^Saved: //p')
 [ -f "$md" ] && ok "stop saves the transcript" || { bad "stop saves the transcript"; echo "$out"; }
 case "$md" in "$EARPIECE_OUTPUT_DIR"/*) ok "transcript is in the calls folder" ;; *) bad "transcript outside the calls folder: $md" ;; esac

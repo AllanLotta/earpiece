@@ -3,6 +3,11 @@
 All notable changes to Earpiece are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [SemVer](https://semver.org/).
 
+## Unreleased
+
+- Start, reconnect and finish calls from an optional macOS headphones menu. Open recent transcripts directly from the menu.
+- Keep an existing raw log separate when its Markdown file is missing and a new call has the same minute and title.
+
 ## [0.1.0] - 2026-11-22
 
 First public release.

@@ -23,6 +23,12 @@ Earpiece.app (Swift, app/)                server (Node 22, server/)             
   the permissions to the app, not to your terminal), and talks to the server
   over its HTTP API.
 
+The optional `app/Menu/main.swift` helper runs as a per-user LaunchAgent.
+It starts only the menu at login. It uses the CLI for capture and saves, and
+checks the small `/api/menu` response only when the server PID file exists.
+`stop --if-meeting ID` checks the ID both in the CLI and at the stop endpoint.
+If the call changed or finalization failed, it leaves the processes alone.
+
 Nothing listens beyond `127.0.0.1`, and no audio ever leaves the Mac. See
 [PRIVACY.md](PRIVACY.md) for what goes where.
 
@@ -264,6 +270,7 @@ page cannot send a "simple" cross-site request). See
 | Endpoint | |
 |---|---|
 | `GET /` | the panel |
+| `GET /api/menu` | App, meeting ID, closing, elapsed seconds, turn count, capture connection and replay state |
 | `GET /api/state` | snapshot: meeting, capture, AI, usage, buttons |
 | `GET /api/events` | SSE: `transcript.partial`, `transcript.turn`, `card.start`, `card.delta`, `card.done`, `chips`, `status`, `usage`, `meeting`, `speakers` |
 | `POST /api/action {button, selection?, input?}` | run a button |

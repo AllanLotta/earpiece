@@ -2,6 +2,7 @@
 // earpiece: command-line launcher for Earpiece (local server + Earpiece.app).
 // Node 22, no dependencies. `earpiece help` lists the commands.
 import fs from 'node:fs';
+import { manageMenu } from '../server/lib/menu.js';
 import os from 'node:os';
 import path from 'node:path';
 import readline from 'node:readline/promises';
@@ -232,12 +233,14 @@ async function cmdStart(o) {
   await warnIfLoggedOut();
 }
 
-async function cmdStop() {
+async function cmdStop(o) {
+  const expected = o['if-meeting'];
   const s = await state();
+  if (expected && s?.meeting?.id !== expected) throw new Error('Meeting changed or server unavailable.');
   if (s && s.meeting.open) {
     say('Closing the meeting and writing the final recap…');
-    try { const r = await api('/api/meeting/stop', {}, 150000); say(`Saved: ${r.mdPath}`); }
-    catch (e) { say(`Warning while closing the meeting: ${e.message}`); }
+    try { const r = await api('/api/meeting/stop', { id: expected }, 150000); say(`Saved: ${r.mdPath}`); }
+    catch (e) { if (expected) throw e; say(`Warning while closing the meeting: ${e.message}`); }
   }
   if (appRunning()) {
     // The meeting stop already told the app to quit; give it a moment to do so cleanly.
@@ -460,6 +463,7 @@ const HELP = `Earpiece ${VERSION}: a live AI copilot for your calls, on your Mac
 Usage
   earpiece setup [--name "Jordan Lee"] [--about "..."] [--assist-language Portuguese] [--notes ~/notes] [--yes]
                      your profile for the AI (~/.earpiece/config.json) and a requirements check
+  earpiece menu [--remove]   enable the menu now and at login, or disable it
   earpiece start [--title "Planning"] [--with "Maya, Diego"] [--type ${MEETING_TYPES.join('|')}]
                  [--locale en-US|pt-BR|...] [--record] [--share-panel] [--no-app] [--no-open]
                      start the server and the capture app (the panel floats over your call)
@@ -484,7 +488,8 @@ Options for start
 
 const COMMANDS = {
   start: { run: cmdStart, opts: { title: 'str', with: 'str', type: 'str', locale: 'str', record: 'bool', 'share-panel': 'bool', 'no-app': 'bool', 'no-open': 'bool' } },
-  stop: { run: cmdStop },
+  menu: { run: (o) => manageMenu(ROOT, cfg, o.remove), opts: { remove: 'bool' } },
+  stop: { run: cmdStop, opts: { 'if-meeting': 'str' } },
   status: { run: cmdStatus },
   logs: { run: cmdLogs, opts: { f: 'bool', follow: 'bool', n: 'str', lines: 'str' } },
   demo: { run: cmdDemo, opts: { speed: 'str', fixture: 'str', 'no-open': 'bool' } },
@@ -500,6 +505,7 @@ async function main() {
   if (!c) throw usage(`unknown command: ${cmd}`);
   const o = parseArgs(rest, c.opts || {});
   // setup must run even when the current config is broken: it reports that itself.
+  if (cmd === 'menu' && o.remove) return c.run(o);
   if (cmd === 'setup') await loadSettings({ quiet: true }).catch(() => {});
   else await loadSettings();
   return c.run(o);

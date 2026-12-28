@@ -46,7 +46,23 @@ Prefer to build it yourself? `git clone https://github.com/AllanLotta/earpiece.g
 
 `install.sh` links `earpiece` into `~/.local/bin`; if your shell can't find it, add that folder to your PATH: `export PATH="$HOME/.local/bin:$PATH"` (in `~/.zshrc`).
 
-Then, on a real call:
+### Start from the menu bar
+
+With a source build, run `earpiece menu` once. The headphones appear now and at login.
+Choose **Start Call** for a quick start, **Start Daily** for a meeting titled Daily, or
+**Call with Details…** to set the title, participants and spoken language. The menu
+alone leaves capture and AI workers off.
+
+During a call, the headphones menu shows elapsed time and the number of turns.
+Use **End and Save** to finish the transcript and recap. The waveform icon still
+brings back the floating panel. **Recent Calls** opens any of the five latest
+Markdown transcripts. **Open Calls Folder** goes to your configured folder.
+
+**Quit Menu Until Login** leaves an ongoing call alone. Run `earpiece menu` to
+bring the icon back or refresh it after changing paths, ports or Node versions.
+`earpiece menu --remove` disables the login item and keeps your calls.
+
+### Start from Terminal
 
 ```bash
 earpiece start --title "Sprint planning" --with "Maya, Diego"
@@ -150,6 +166,7 @@ Names and jargon go in `~/.earpiece/vocab.json` (hot-reloaded during the call). 
 | | |
 |---|---|
 | `earpiece setup` | Your profile, plus a checklist of requirements (Node, Claude Code login, macOS, app build) |
+| `earpiece menu [--remove]` | Enable the menu now and at login, or disable it |
 | `earpiece start [--title] [--with "Maya, Diego"] [--type planning] [--locale en-US] [--record] [--share-panel]` | Start a meeting: app + server + panel |
 | `earpiece stop` | End the meeting, write the recap, stop everything |
 | `earpiece status` | What's running, the current meeting, AI login state |
