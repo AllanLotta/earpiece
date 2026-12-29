@@ -18,8 +18,7 @@ final class Controller {
     private var shuttingDown = false
     private var localeBusy = false
     private var menu: StatusMenu?
-    private var panel: PanelController?
-    private var island: IslandController?
+    private var panel: DisplayWindows?
     private var observers: [NSObjectProtocol] = []
     private var signalSources: [DispatchSourceSignal] = []
     private var lastError: String?
@@ -214,17 +213,15 @@ final class Controller {
     func start() {
         installSignalHandlers()
         if opts.panel, let url = URL(string: opts.panelURL) {
-            let p = PanelController(url: url, hideFromSharing: !opts.sharePanel)
-            p.show()
-            panel = p
-            if opts.island && !opts.useStdout {
-                island = IslandController(base: url, hideFromSharing: !opts.sharePanel,
-                                          onOpenPanel: { [weak self] in self?.panel?.show() })
-            }
+            let display = MeetingDisplay(base: url, allowsIsland: opts.island && !opts.useStdout)
+            let windows = DisplayWindows(model: display, hideFromSharing: !opts.sharePanel)
+            panel = windows
+            windows.start()
         }
         if !opts.useStdout {
             menu = StatusMenu(hasPanel: panel != nil, hideFromSharing: !opts.sharePanel,
-                              onShowPanel: { [weak self] in self?.panel?.show() },
+                              allowsIsland: opts.island,
+                              onShowPanel: { [weak self] mode in self?.panel?.show(mode) },
                               onQuit: { [weak self] in self?.shutdown(0, reason: "quit from menu") })
         }
         loadModels()
@@ -478,7 +475,6 @@ final class Controller {
             }
             if let gate { logErr(gate.summary()) }
             await coord.drainAndBye()
-            island?.close()
             panel?.close()
             sink.close { exit(code) }
         }

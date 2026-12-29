@@ -42,6 +42,15 @@ export function createHttp(cp, cfg, hooks = {}) {
       seconds: Math.floor(cp.meeting?.elapsedSec() ?? 0), turns: cp.meeting?.turns.length ?? 0,
       connected: cp.capture.connected, replay: cp.meeting?.source === 'replay',
     }),
+    'POST /api/meeting/note': (b) => {
+      const m = cp.meeting;
+      if (!m || m.closed || cp.stopping || m.id !== b.id) return { status: 409, error: 'Meeting changed.' };
+      const text = typeof b.text === 'string' ? b.text.replace(/\s+/gu, ' ').trim() : '';
+      if (!text || text.length > 2000) return { status: 400, error: 'Expected 1–2000 characters.' };
+      const note = m.addUserNote(text);
+      cp.bus.emit('meeting.note', note);
+      return { ok: true, note };
+    },
     'POST /api/action': (b) => cp.action(b),
     'POST /api/ask': (b) => cp.ask(b),
     'POST /api/auto': (b) => cp.setAuto(b.mode),
@@ -91,13 +100,25 @@ export function createHttp(cp, cfg, hooks = {}) {
       if (!allowedHosts.has(req.headers.host || '')) return send(res, 403, { error: 'host not allowed' });
       const url = new URL(req.url, `http://${req.headers.host}`);
       if (url.pathname.startsWith('/api/') && crossSite(req, allowedOrigins)) return send(res, 403, { error: 'origin not allowed' });
-      if (url.pathname === '/api/events' && req.method === 'GET') return cp.bus.attach(req, res);
+      if (url.pathname === '/api/events' && req.method === 'GET') {
+        // One synchronous snapshot on this connection only. Deltas always follow
+        // the snapshot, even if the client reconnects while an answer streams.
+        const initial = url.searchParams.get('snapshot') === '1'
+          ? JSON.stringify({ ...cp.snapshot(), notes: cp.meeting?.notes.filter(n => n.user).map(n => n.user) || [], closing: !!cp.stopping })
+          : null;
+        cp.bus.attach(req, res);
+        if (initial) res.write(`event: snapshot\ndata: ${initial}\n\n`);
+        return;
+      }
       const key = `${req.method} ${url.pathname}`;
       const h = routes[key];
       if (h) {
         if (req.method === 'POST' && !isJson(req.headers['content-type'])) return send(res, 415, { error: 'use Content-Type: application/json' });
         const body = req.method === 'POST' ? await readBody(req) : {};
         if (!isObj(body)) return send(res, 400, { error: 'the body must be a JSON object' });
+        if (['POST /api/action', 'POST /api/ask'].includes(key) && body.id != null && body.id !== cp.meeting?.id) {
+          return send(res, 409, { error: 'Meeting changed.' });
+        }
         const out = await h(body);
         return send(res, out?.status || (out?.error ? 400 : 200), out);
       }

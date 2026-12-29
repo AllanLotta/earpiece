@@ -62,6 +62,30 @@ Markdown transcripts. **Open Calls Folder** goes to your configured folder.
 bring the icon back or refresh it after changing paths, ports or Node versions.
 `earpiece menu --remove` disables the login item and keeps your calls.
 
+### Choose your view
+
+Switch from the waveform menu or the sliders button. The Mac remembers your choice.
+
+- **Full panel** has eight shortcuts, the current answer, an answer history menu,
+  a transcript and notes. The theme can follow the system or stay light or dark.
+- **Compact** keeps the suggested reply over the call. Hover to reveal the action
+  bar. It stays open while you type. Expand to restore the full panel.
+- **Island** opens by the camera on a new answer. Hover to read the transcript or
+  take notes. On a display without a notch it sits at the top center.
+
+Save a note with Return to include it in the meeting Markdown. Pinning keeps an
+answer in Notes for this session. For vocabulary corrections and speaker naming,
+open **Tools and history** from the sliders menu.
+
+### Adjust panel transparency
+
+Use the menu in the top right of the floating panel. **Glass** uses macOS
+Liquid Glass by default. **Clear** shows the window behind it without blur.
+**Focus** gives text a solid background. The choice also applies to the
+expanded notch island and persists on this Mac. The macOS **Reduce
+Transparency** setting temporarily forces Focus. Browser tabs use their own
+background.
+
 ### Google Calendar and other work calendars
 
 1. In **Calendar** on your Mac, choose **Settings → Accounts → + → Google** and

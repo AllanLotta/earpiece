@@ -5,6 +5,9 @@ All notable changes to Earpiece are listed here. The format follows
 
 ## Unreleased
 
+- Switch between the native full panel, compact reply with a floating toolbar and an interactive notch island. All three respect Reduce Transparency.
+- Save timestamped notes in the transcript and keep drafts when changing views.
+
 - Connect a synced work calendar, get an in-app reminder and start from an invitation with its title, guests and agenda. Optionally open the call link too.
 
 - Start, reconnect and finish calls from an optional macOS headphones menu. Open recent transcripts directly from the menu.

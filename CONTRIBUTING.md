@@ -25,6 +25,13 @@ server and panel without the capture app.
 All from the repo root:
 
 ```bash
+# Native views with synthetic data. Build an optional standalone preview at an unused path.
+swiftc -swift-version 6 app/Sources/Earpiece/{Panel,MeetingDisplay,GlassViews,DisplayWindows,Island}.swift test/DisplayTests.swift -o "$TMPDIR/earpiece-display"
+"$TMPDIR/earpiece-display"
+test/preview.sh "$TMPDIR/Earpiece Preview.app"
+# Offscreen WebKit panel with a synthetic meeting (run from the repository root)
+swiftc -swift-version 6 app/Sources/Earpiece/Panel.swift test/PanelTests.swift -o "$TMPDIR/earpiece-panel-test"
+"$TMPDIR/earpiece-panel-test"
 npm test                                   # server: unit and integration, fake Claude
                                            # (same as: node --test server/test/*.test.mjs)
 test/e2e.sh                                # the CLI end to end, in a temp dir

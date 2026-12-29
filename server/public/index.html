@@ -25,7 +25,8 @@
     <span class="meter" title="The other side (system audio)"><span>Them</span><i><b id="lvThem"></b></i></span>
     <span id="llmPill" class="pill"><b class="dot"></b><span>AI</span></span>
     <span id="usagePill" class="pill" hidden></span>
-    <span class="grow"></span>
+  </div>
+  <div class="row settings">
     <label class="sel" title="Automatic answers">
       <span class="sr">Auto mode</span>
       <select id="auto">
@@ -47,14 +48,17 @@
   <section id="main">
     <div id="buttons" class="buttons" role="toolbar" aria-label="Actions"></div>
     <form id="askForm" class="ask" autocomplete="off">
-      <textarea id="ask" rows="1" placeholder="Ask anything… (⌘Enter: deep)" title="Enter: fast answer · ⌘Enter: deep answer, reads your notes" aria-label="Ask the copilot"></textarea>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9Z"/><path d="M19 2v6M16 5h6"/></svg>
+      <textarea id="ask" rows="1" placeholder="Ask anything…" title="Enter: fast answer · ⌘Enter: deep answer, reads your notes" aria-label="Ask the copilot"></textarea>
+      <span class="hint" aria-hidden="true">⌘↵ Deep</span>
     </form>
     <div id="chips" class="chips" hidden></div>
     <div id="cards" class="cards" aria-live="polite"></div>
     <div id="empty" class="empty">
-      <div class="orb" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></i></div>
-      <p><b>When someone asks you something, the answer shows up here.</b></p>
-      <p>Or press <kbd>1</kbd>…<kbd>8</kbd>. Select part of the transcript first to focus on it. <kbd>/</kbd> opens the text box, <kbd>Esc</kbd> dismisses the top card.</p>
+      <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p><b>Answers appear here</b></p>
+      <p>Select a transcript excerpt to focus on it</p>
+      <p class="shortcuts"><kbd>1–8</kbd> Actions <kbd>/</kbd> Ask <kbd>esc</kbd> Dismiss</p>
       <p id="lastSaved" class="muted"></p>
     </div>
   </section>

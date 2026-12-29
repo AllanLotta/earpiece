@@ -9,11 +9,11 @@ final class StatusMenu: NSObject {
     private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private let stateItem = NSMenuItem(title: "Starting…", action: nil, keyEquivalent: "")
     private let detailItem = NSMenuItem(title: "", action: nil, keyEquivalent: "")
-    private let onShowPanel: (() -> Void)?
+    private let onShowPanel: ((DisplayMode) -> Void)?
     private let onQuit: () -> Void
     private(set) var state: State = .idle
 
-    init(hasPanel: Bool, hideFromSharing: Bool = true, onShowPanel: (() -> Void)?, onQuit: @escaping () -> Void) {
+    init(hasPanel: Bool, hideFromSharing: Bool = true, allowsIsland: Bool, onShowPanel: ((DisplayMode) -> Void)?, onQuit: @escaping () -> Void) {
         self.onShowPanel = onShowPanel
         self.onQuit = onQuit
         super.init()
@@ -24,10 +24,14 @@ final class StatusMenu: NSObject {
         menu.addItem(stateItem)
         menu.addItem(detailItem)
         menu.addItem(.separator())
-        let show = NSMenuItem(title: "Show Panel", action: #selector(showPanel), keyEquivalent: "")
-        show.target = self
-        show.isEnabled = hasPanel
-        menu.addItem(show)
+        for (index, mode) in DisplayMode.allCases.enumerated() where allowsIsland || mode != .island {
+            let item = NSMenuItem(title: mode.label, action: #selector(showPanel(_:)), keyEquivalent: "")
+            item.target = self
+            item.image = NSImage(systemSymbolName: mode.icon, accessibilityDescription: mode.label)
+            item.tag = index
+            item.isEnabled = hasPanel
+            menu.addItem(item)
+        }
         let mic = NSMenuItem(title: "Microphone Settings…", action: #selector(openMic), keyEquivalent: "")
         mic.target = self
         menu.addItem(mic)
@@ -67,7 +71,7 @@ final class StatusMenu: NSObject {
     }
 
 
-    @objc private func showPanel() { onShowPanel?() }
+    @objc private func showPanel(_ sender: NSMenuItem) { onShowPanel?(DisplayMode.allCases[sender.tag]) }
     @objc private func quit() { onQuit() }
     @objc private func openMic() {
         open("x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone")

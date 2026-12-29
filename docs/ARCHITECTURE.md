@@ -9,7 +9,7 @@ Earpiece.app (Swift, app/)                server (Node 22, server/)             
  (or audio files, tests)    /  speech  ->  127.0.0.1:4517 ->  question detection,      transcript, cards,
  echo gate, diarization,                                       Claude Code workers,       buttons, chips
  voice embeddings, recording                                   Markdown call files
- floating panel + notch island (WKWebView on http://127.0.0.1:4518)
+ SwiftUI windows + WebKit tools (http://127.0.0.1:4518)
 ```
 
 - `app/`: a menu bar app (no Dock icon). It captures, transcribes and
@@ -143,11 +143,12 @@ connection replaces the previous one. An HTTP request sent to the ingest port
   channels are written as AAC mono 16 kHz, about 15 MB per hour each, sharing
   t = 0. Capture gaps are filled with silence, so file time = capture time
   minus the offset.
-- **Panel and island.** The panel is a non-activating `NSPanel` hosting a
-  `WKWebView`; it never takes keyboard focus unless you click into a text
-  field. A second, borderless window draws an island around the notch with
-  a live waveform and the newest answer. Both are excluded from screen
-  sharing and screenshots by default (`--share-panel` shows them).
+- **Native displays.** Three SwiftUI views in nonactivating panels share
+  one MeetingDisplay. A single GET /api/events?snapshot=1 connection sends
+  the initial state before live updates. POST /api/meeting/note requires the
+  active meeting ID. User notes survive recovery and final speaker relabeling.
+  Tools and history opens the WebKit UI on demand. All windows default to
+  sharingType .none unless launched with `--share-panel`.
 - **File mode** (`--file-them a.wav [--file-me b.wav] --stdout`) runs the same
   recognizer path on audio files with no permission at all; tests use it.
 - **`--post-diar <audio>`** runs the offline diarizer on a recording, prints

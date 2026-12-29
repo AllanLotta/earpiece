@@ -138,6 +138,15 @@ export class Meeting {
     this.jsonl({ type: 'relabel', idx: t.idx, spk, who });
   }
 
+  addUserNote(text) {
+    const user = { at: Math.floor(this.elapsedSec()), text };
+    const note = { before: this.turns.length, text: `> **[${clock(user.at)}] Note** ${text}`, user };
+    this.jsonl({ type: 'user_note', ...note });
+    this.notes.push(note);
+    fs.appendFileSync(this.mdPath, `${note.text}\n\n`);
+    return user;
+  }
+
   note(text) {
     this.notes.push({ before: this.turns.length, text });
     if (!this.closed) fs.appendFileSync(this.mdPath, `${text}\n\n`);
@@ -220,6 +229,7 @@ export class Meeting {
       for (const l of lines) {
         if (l.type === 'turn') { const { ts, type, ...t } = l; turns.push(t); }
         else if (l.type === 'relabel' && turns[l.idx]) Object.assign(turns[l.idx], { spk: l.spk, who: l.who });
+        else if (l.type === 'user_note' && l.user) notes.push({ before: turns.length, text: l.text, user: l.user });
         else if (l.type === 'resumed') notes.push({ before: turns.length, text: restartNote(l.downSec, l.atSec) });
         else if (l.type === 'record') rec = { base: l.base, offset: rec?.offset ?? null };
         else if (l.type === 'status' && l.code === 'rec_started' && rec) rec.offset = parseOffset(l.message);
